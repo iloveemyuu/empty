@@ -7,39 +7,7 @@
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    .bottom-ui {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  z-index: 10;
-}
-
-.greeting-card {
-  background: rgba(0, 0, 0, 0.55); /* Latar hitam transparan agar bunga tetap terlihat */
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 16px 20px;
-  text-align: center;
-  color: #fff;
-  max-height: 42vh; /* Membatasi tinggi kotak agar tidak menutupi seluruh bunga */
-  overflow-y: auto; /* Bisa di-scroll halus jika teks sangat panjang */
-}
-
-.greeting-msg {
-  margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #f0f0f0;
-  font-weight: 400;
-}
+    
     <style>
         html, body {
             margin: 0;
@@ -97,7 +65,39 @@
             color: #ffd6e8;
             text-shadow: 0 0 14px rgba(255, 102, 173, 0.7);
         }
+.bottom-ui {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
 
+.greeting-card {
+  background: rgba(0, 0, 0, 0.55); /* Latar hitam transparan agar bunga tetap terlihat */
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 16px 20px;
+  text-align: center;
+  color: #fff;
+  max-height: 42vh; /* Membatasi tinggi kotak agar tidak menutupi seluruh bunga */
+  overflow-y: auto; /* Bisa di-scroll halus jika teks sangat panjang */
+}
+
+.greeting-msg {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #f0f0f0;
+  font-weight: 400;
+}
         @keyframes fadeUp {
             from {
                 opacity: 0;
@@ -140,7 +140,6 @@
     <canvas id="c"></canvas>
 
     <div class="bottom-ui">
-        <div class="greeting-card">
             <div class="greeting-card">
   <p class="greeting-top">Happy New Year</p>
   <p class="greeting-name">Kaila</p>
@@ -148,8 +147,6 @@
     I hope this year brings you more happiness than the last. I'm sorry for what I did to you, and I'm sorry if I ever hurt you or made you sad. Thanks for coming into my life last year—you're the best gift I could have asked for. I appreciate all the love, joy, and everything else you gave me. Thank you for being the most genuine person I've ever met.
   </p>
 </div>
-
-        </div>
   
     <button class="play-btn" id="btnMusic">♪ Play Kamulah Mauku</button>
         <audio id="bgMusic" src="lagu.mp3" loop></audio>
