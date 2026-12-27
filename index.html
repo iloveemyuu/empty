@@ -14,68 +14,64 @@
             background: #070206;
             overflow: hidden;
         }
+            canvas {
+      position: fixed;
+      top: -35px; /* Menaikkan posisi bunga agar tangkai lebih terlihat */
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: pointer;
+    }
 
-        canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  cursor: pointer;
-}
+    .bottom-ui {
+      position: fixed;
+      bottom: 12px; /* Merapatkan kotak ke bagian paling bawah */
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 86%;
+      max-width: 290px;
+      gap: 6px;
+    }
 
-.bottom-ui {
-  position: fixed;
-  bottom: 24px;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 90%;
-  max-width: 320px;
-  gap: 8px;
-}
+    .greeting-top {
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
 
-.greeting-top {
-    font-size: 18px;
-    letter-spacing: 4px;
-}
+    .greeting-name {
+      font-family: 'Cormorant Garamond', serif !important;
+      font-style: italic !important;
+      font-weight: 600 !important;
+      font-size: 28px !important;
+      line-height: 1.1 !important;
+      margin: 2px 0 4px 0 !important;
+      color: #ffe0ee !important;
+      text-shadow: 0 0 16px rgba(255, 133, 179, 0.65) !important;
+    }
+    .greeting-card {
+      padding: 12px 14px !important;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 102, 173, 0.25);
+      border-radius: 16px;
+      text-align: center;
+    }
 
-.greeting-name {
-    font-family: 'Cormorant Garamond', serif !important;
-    font-style: italic !important;
-    font-weight: 600 !important;
-    font-size: 45px !important;
-    line-height: 1.1 !important;
-    margin: 6px 0 0 !important;
-    color: #ffe0ee !important;
-    text-shadow: 0 0 16px rgba(255, 133, 179, 0.65) !important;
-}
+    .greeting-msg {
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #f0f0f0;
+      font-weight: 400;
+    }
 
-.greeting-card {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 16px;
-    padding: 16px 20px;
-    text-align: center;
-    color: #fff;
-    max-height: 42vh;
-    overflow-y: auto;
-}
-
-.greeting-msg {
-    margin-top: 10px;
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: #f0f0f0;
-    font-weight: 400;
-}
         @keyframes fadeUp {
             from {
                 opacity: 0;
