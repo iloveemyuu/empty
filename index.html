@@ -24,46 +24,53 @@
         }
 
         .    .bottom-ui {
-      bottom: 18px;       /* Jarak lebih mepet ke bawah layar */
-      max-width: 240px;   /* Mengecilkan lebar maksimal kotak */
-      gap: 6px;           /* Merapatkan jarak kartu dengan tombol lagu */
-    }
-    .greeting-card {
-      padding: 20px 18px;  /* Mengecilkan ruang dalam kotak (atas-bawah 7px, kiri-kanan 16px) */
-      border-radius: 10px;
-    }
-    .greeting-top {
-      font-size: 18px;    /* Mengecilkan tulisan "Happy New Year" */
-      letter-spacing: 4px;
-    }
-     .greeting-name {
-      font-family: 'Cormorant Garamond', serif !important;
-      font-style: italic !important;
-      font-weight: 600 !important;
-      font-size: 45px !important;
-      line-height: 1.1 !important;
-      margin: 6px 0 0 !important;
-      color: #ffe0ee !important;
-      text-shadow: 0 0 16px rgba(255, 133, 179, 0.65) !important;
-    }
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 240px;
+    gap: 6px;
+}
+
+.greeting-top {
+    font-size: 18px;
+    letter-spacing: 4px;
+}
+
+.greeting-name {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    font-size: 45px !important;
+    line-height: 1.1 !important;
+    margin: 6px 0 0 !important;
+    color: #ffe0ee !important;
+    text-shadow: 0 0 16px rgba(255, 133, 179, 0.65) !important;
+}
+
 .greeting-card {
-  background: rgba(0, 0, 0, 0.55); /* Latar hitam transparan agar bunga tetap terlihat */
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  padding: 16px 20px;
-  text-align: center;
-  color: #fff;
-  max-height: 42vh; /* Membatasi tinggi kotak agar tidak menutupi seluruh bunga */
-  overflow-y: auto; /* Bisa di-scroll halus jika teks sangat panjang */
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-align: center;
+    color: #fff;
+    max-height: 42vh;
+    overflow-y: auto;
 }
 
 .greeting-msg {
-  margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: #f0f0f0;
-  font-weight: 400;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #f0f0f0;
+    font-weight: 400;
 }
         @keyframes fadeUp {
             from {
