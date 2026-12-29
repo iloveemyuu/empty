@@ -93,7 +93,7 @@
 
         .play-btn {
             background: rgba(255, 102, 173, 0.16);
-            color: #ffd1e6;
+            color: #6b1538
             border: 1px solid rgba(255, 102, 173, 0.45);
             padding: 6px 15px;
             border-radius: 999px;
@@ -349,7 +349,7 @@
             const ease = Math.min(1, (prog - 0.1) / 0.5);
             const s = scale * (0.4 + 0.6 * ease);
             const sway = Math.sin(t * 1.8) * 0.8;
-            const palette = ['#7a133d', '#b82560', '#e84384', '#ff75ae', '#ffb8d6'];
+            const palette = ['#380414', '#5c0a23', '#800f32', '#a61c46', '#cc3360'];
 
             function plotRibbon(rx, ry, lum) {
                 const pIdx = Math.max(0, Math.min(palette.length - 1, Math.floor(lum * palette.length)));
@@ -447,7 +447,7 @@
             }
         }
 
-        function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
+                function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
             if (bloom <= 0.05) return;
             const openEase = 1 - Math.pow(1 - bloom, 3);
 
@@ -467,31 +467,35 @@
                     for (let w = -pw; w <= pw; w += 0.38) {
                         const dMid = Math.abs(w) / (pw || 1);
                         const isSpot = u > 0.14 && u < 0.5 && dMid < 0.55 && ((s + Math.round(w * 2.5)) % 4 === 0);
-                        let r = 245, g, b;
+                        let r = 210, g, b;
                         if (tone === 'hot') {
-                            g = Math.floor(24 + u * 95 + dMid * 45);
-                            b = Math.floor(115 + u * 75 + dMid * 30);
+                            r = 215;
+                            g = Math.floor(12 + u * 45 + dMid * 25);
+                            b = Math.floor(85 + u * 45 + dMid * 20);
                         } else if (tone === 'coral') {
-                            g = Math.floor(65 + u * 95 + dMid * 40);
-                            b = Math.floor(130 + u * 65 + dMid * 25);
+                            r = 220;
+                            g = Math.floor(32 + u * 50 + dMid * 25);
+                            b = Math.floor(92 + u * 40 + dMid * 18);
                         } else {
-                            g = Math.floor(42 + u * 110 + dMid * 45);
-                            b = Math.floor(148 + u * 60 + dMid * 20);
+                            r = 185;
+                            g = Math.floor(16 + u * 55 + dMid * 28);
+                            b = Math.floor(115 + u * 45 + dMid * 18);
                         }
-                        let lum = (isInner ? 0.82 : 0.74) + 0.22 * u - dMid * 0.14;
-                        if (dMid > 0.82) { r = 255; g = 185; b = 215; lum = 0.95; }
-                        if (isSpot) { r = 128; g = 14; b = 56; lum = 0.92; }
+                        let lum = (isInner ? 0.88 : 0.82) + 0.18 * u - dMid * 0.1;
+                        // Pinggiran kelopak warna merah marun tua sebagai garis tepi tajam
+                        if (dMid > 0.80) { r = 135; g = 12; b = 58; lum = 0.98; }
+                        if (isSpot) { r = 80; g = 5; b = 34; lum = 0.96; }
                         plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, `rgb(${r},${g},${b})`);
                     }
                 }
             }
 
             if (openEase > 0.45) {
-                plot(hx, hy, 0.98, '#6e0d30');
+                plot(hx, hy, 0.99, '#4a041d');
                 for (let st = 0; st < 5; st++) {
                     const sa = rot + (st * Math.PI * 2) / 5 + 0.3;
                     const sl = 4.6 * scale * openEase;
-                    plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.96, '#e69900');
+                    plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.98, '#b86b00');
                 }
             }
         }
@@ -505,14 +509,14 @@
                 for (let s = 2; s <= 10; s++) {
                     const u = s / 10;
                     const px = hx + Math.cos(ang) * rad * u, py = hy + Math.sin(ang) * rad * u * 0.84;
-                    plot(px, py, 0.78 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
-                    plot(px + 0.4, py, 0.75 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
+                    plot(px, py, 0.85 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
+                    plot(px + 0.4, py, 0.82 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
                 }
             }
             for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
                 for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
                     const d = Math.hypot(dx, dy);
-                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.98, d < 0.9 ? '#4a1c12' : '#e6a800');
+                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.99, d < 0.9 ? '#2e0a04' : '#b87700');
                 }
             }
         }
@@ -521,16 +525,16 @@
             if (bloom <= 0.15) return;
             const dots = [[0,0], [-2.5,-1.5], [2.5,-1.5], [-2.7,1.5], [2.7,1.5], [0,-2.7], [0,2.5]];
             dots.forEach(([dx, dy], i) => {
-                plot(hx + dx * bloom, hy + dy * bloom, 0.95, i === 0 ? '#e69900' : '#ff4d94');
+                plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#b86b00' : '#b81456');
             });
         }
 
         const gColors = [
-            { main: '#f0551d', tip: '#ff7b47' },
-            { main: '#e6a100', tip: '#ffbe0b' },
-            { main: '#e61968', tip: '#ff4d94' },
-            { main: '#e84377', tip: '#ff7aa4' },
-            { main: '#eb6c1e', tip: '#ff964f' }
+            { main: '#c42b00', tip: '#e04819' },
+            { main: '#b87400', tip: '#d99100' },
+            { main: '#ad0a47', tip: '#d41e62' },
+            { main: '#b81d4e', tip: '#db376b' },
+            { main: '#bf4200', tip: '#de601b' }
         ];
 
         const stems = [
@@ -583,25 +587,29 @@
 
             drawAsciiRibbon3D(baseX, baseY - rows * 0.05, 1.15, time, grow);
 
-
             drawPinkWhiteBackground();
             ctx.font = `bold ${CHAR_H}px monospace`;
             ctx.textBaseline = 'top';
+            ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
+            ctx.shadowBlur = 2.5;
 
             for (let y = 0; y < rows; y++) {
                 for (let x = 0; x < cols; x++) {
                     const idx = y * cols + x, val = grid[idx];
                     if (val > 0.05) {
-                        ctx.fillStyle = colorGrid[idx] || '#e84384';
+                        ctx.fillStyle = colorGrid[idx] || '#ad0a47';
                         ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
                     }
                 }
             }
+            ctx.shadowBlur = 0;
 
             drawHeartsOverlay();
             requestAnimationFrame(render);
         }
         render();
-    </script>
+        </script>
 </body>
 </html>
+
+    
