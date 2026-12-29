@@ -239,26 +239,16 @@
         }
 
         function spawnHearts(x, y, count = 45) {
-            const heartColors = ['#ff2a85', '#ff5ca3', '#e02472', '#ff85c0', '#c91863'];
-            for (let i = 0; i < count; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = 2.2 + Math.random() * 5.5;
-                hearts.push({
-                    x: x,
-                    y: y,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 3.2,
-                    size: 13 + Math.random() * 14,
-                    alpha: 1,
-                    color: heartColors[Math.floor(Math.random() * heartColors.length)],
-                    wobble: Math.random() * 10
-                });
-            }
-        }
-
-        const envelope = document.getElementById('envelope-overlay');
+                    
+                 const envelope = document.getElementById('envelope-overlay');
         if (envelope) {
             envelope.addEventListener('click', () => {
+                if (bgMusic && bgMusic.paused) {
+                    bgMusic.play().then(() => {
+                        if (btnMusic) btnMusic.textContent = '❚❚ Pause — Kamulah Mauku';
+                    }).catch(() => {});
+                }
+
                 spawnHearts(canvas.width / 2, canvas.height / 2, 45);
                 envelope.classList.add('opening');
                 setTimeout(() => {
@@ -266,6 +256,14 @@
                 }, 900);
             });
         }
+
+        window.addEventListener('load', () => {
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    if (btnMusic) btnMusic.textContent = '❚❚ Pause — Kamulah Mauku';
+                }).catch(() => {});
+            }
+        });
 
         function resize() {
             canvas.width = window.innerWidth;
@@ -412,9 +410,7 @@
                 }
             }
         }
-
-
-                function drawStem(x0, y0, x1, y1, prog, thick, t) {
+        function drawStem(x0, y0, x1, y1, prog, thick, t) {
             const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
             for (let i = 0; i <= maxS; i++) {
                 const u = i / steps;
@@ -447,7 +443,7 @@
             }
         }
 
-                function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
+        function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
             if (bloom <= 0.05) return;
             const openEase = 1 - Math.pow(1 - bloom, 3);
 
@@ -482,7 +478,6 @@
                             b = Math.floor(115 + u * 45 + dMid * 18);
                         }
                         let lum = (isInner ? 0.88 : 0.82) + 0.18 * u - dMid * 0.1;
-                        // Pinggiran kelopak warna merah marun tua sebagai garis tepi tajam
                         if (dMid > 0.80) { r = 135; g = 12; b = 58; lum = 0.98; }
                         if (isSpot) { r = 80; g = 5; b = 34; lum = 0.96; }
                         plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, `rgb(${r},${g},${b})`);
@@ -500,7 +495,38 @@
             }
         }
 
-        function drawGerbera(hx, hy, bloom, palette) {
+        function drawThumbelinaFlower(hx, hy, rot, bloom, scale) {
+            if (bloom <= 0.1) return;
+            const openEase = 1 - Math.pow(1 - bloom, 3);
+            const hLen = 10.5 * scale * (0.4 + 0.6 * openEase);
+            const wMax = 5.4 * scale * openEase;
+
+            for (let s = 0; s <= 24; s++) {
+                const u = s / 24;
+                const cupW = Math.sin(u * Math.PI * 0.82) * wMax;
+                for (let w = -cupW; w <= cupW; w += 0.35) {
+                    const normW = Math.abs(w) / (cupW + 0.1);
+                    const rx = w * Math.cos(rot) + (-u * hLen) * Math.sin(rot);
+                    const ry = w * Math.sin(rot) - (u * hLen) * Math.cos(rot);
+
+                    let col = '#b80d29';
+                    if (u > 0.72) col = '#e62e3d';
+                    if (u > 0.88 || normW > 0.85) col = '#ffaa00';
+                    if (Math.abs(normW - 0.45) < 0.08 && u > 0.25) col = '#7a0618';
+
+                    plot(hx + rx, hy + ry, 0.85 + u * 0.14, col);
+                }
+            }
+
+            if (openEase > 0.5) {
+                const tipX = hx - Math.sin(rot) * (hLen * 0.75);
+                const tipY = hy - Math.cos(rot) * (hLen * 0.75);
+                plot(tipX, tipY, 0.99, '#ffd000');
+                plot(tipX - 0.8, tipY - 0.6, 0.97, '#fff275');
+                plot(tipX + 0.8, tipY - 0.6, 0.97, '#fff275');
+            }
+        }
+function drawGerbera(hx, hy, bloom, palette) {
             if (bloom <= 0.15) return;
             const openEase = 1 - Math.pow(1 - bloom, 3);
             const petals = 18, rad = 6.6 * openEase;
@@ -516,7 +542,7 @@
             for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
                 for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
                     const d = Math.hypot(dx, dy);
-                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.99, d < 0.9 ? '#2e0a04' : '#b87700');
+                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.99, d < 0.9 ? '#2e0a04' : '#ffcc00');
                 }
             }
         }
@@ -525,16 +551,17 @@
             if (bloom <= 0.15) return;
             const dots = [[0,0], [-2.5,-1.5], [2.5,-1.5], [-2.7,1.5], [2.7,1.5], [0,-2.7], [0,2.5]];
             dots.forEach(([dx, dy], i) => {
-                plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#b86b00' : '#b81456');
+                plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#cc7a00' : '#e67e00');
             });
         }
 
+        // Palet Gerbera Warna-Warni (Tanpa Pink)
         const gColors = [
-            { main: '#c42b00', tip: '#e04819' },
-            { main: '#b87400', tip: '#d99100' },
-            { main: '#ad0a47', tip: '#d41e62' },
-            { main: '#b81d4e', tip: '#db376b' },
-            { main: '#bf4200', tip: '#de601b' }
+            { main: '#e63900', tip: '#ff7043' }, // Oranye Terang
+            { main: '#d48800', tip: '#ffc107' }, // Kuning Emas
+            { main: '#c62828', tip: '#ef5350' }, // Merah Cerah
+            { main: '#6a1b9a', tip: '#ab47bc' }, // Ungu Violet
+            { main: '#00838f', tip: '#26c6da' }  // Biru Tosca Cerah
         ];
 
         const stems = [
@@ -545,6 +572,12 @@
             { dx: -16, h: 0.36, rot: -0.32, delay: 0.11, scale: 0.96, type: 'lily', tone: 'magenta' },
             { dx: 0,   h: 0.43, rot:  0.05, delay: 0.06, scale: 1.08, type: 'lily', tone: 'hot' },
             { dx: 17,  h: 0.35, rot:  0.36, delay: 0.13, scale: 0.95, type: 'lily', tone: 'hot' },
+
+            // 3 Batang Bunga Thumbelina (Merah-Emas)
+            { dx: -15, h: 0.50, rot: -0.25, delay: 0.07, scale: 1.05, type: 'thumbelina' },
+            { dx: 5,   h: 0.51, rot:  0.12, delay: 0.05, scale: 1.10, type: 'thumbelina' },
+            { dx: 21,  h: 0.46, rot:  0.34, delay: 0.09, scale: 1.02, type: 'thumbelina' },
+
             { dx: -30, h: 0.40, delay: 0.12, type: 'gerbera', pal: gColors[0] },
             { dx: -19, h: 0.53, delay: 0.11, type: 'gerbera', pal: gColors[1] },
             { dx: 0,   h: 0.54, delay: 0.10, type: 'gerbera', pal: gColors[2] },
@@ -576,11 +609,12 @@
                 const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
                 const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
                 const startX = baseX + (st.dx * 0.08);
-                const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' ? 1.4 : 0.85, time);
+                const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' || st.type === 'thumbelina' ? 1.4 : 0.85, time);
                 if (stemP > 0.3 && idx % 2 === 0) {
                     drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 13, 2.6, (stemP - 0.3) / 0.7, time);
                 }
                 if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
+                else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, bloomP, st.scale);
                 else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP, st.pal);
                 else drawWhiteCluster(tip.x, tip.y, bloomP);
             });
@@ -608,8 +642,6 @@
             requestAnimationFrame(render);
         }
         render();
-        </script>
+    </script>
 </body>
 </html>
-
-    
