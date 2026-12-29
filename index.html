@@ -8,22 +8,23 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
     
     <style>
-        html, body {
+                html, body {
             margin: 0;
             height: 100%;
-            background: #070206;
+            background: linear-gradient(180deg, #fff5f8 0%, #ffd6e7 50%, #ffebf2 100%);
             overflow: hidden;
         }
-            canvas {
-      position: fixed;
-      top: -35px; /* Menaikkan posisi bunga agar tangkai lebih terlihat */
-      left: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      cursor: pointer;
-    }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
 
     .bottom-ui {
       position: fixed;
@@ -43,7 +44,7 @@
     .greeting-top {
   font-size: 13px !important;
   letter-spacing: 3px;
-  color: #ffe0ee !important;
+  color:#8f1d4e !important;
   position: relative;
   z-index: 9999;
   display: block !important;
@@ -57,13 +58,13 @@
       font-size: 28px !important;
       line-height: 1.1 !important;
       margin: 2px 0 4px 0 !important;
-      color: #ffe0ee !important;
-      text-shadow: 0 0 16px rgba(255, 133, 179, 0.65) !important;
+      color: #6b1538 !important;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;
     }
     .greeting-card {
       padding: 12px 14px !important;
       z-index: 10;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(255, 255, 255, 0.72); (kotak putih kaca lembut)
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 102, 173, 0.25);
       border-radius: 16px;
@@ -74,7 +75,7 @@
       margin-top: 6px;
       font-size: 11px;
       line-height: 1.35;
-      color: #f0f0f0;
+      color: #5c1230;
       font-weight: 400;
     }
 
@@ -192,35 +193,153 @@
   <div class="envelope-hint">Tap to open...</div>
 </div>
 <canvas id="c"></canvas>
- <pre style="
-  position: fixed;
-  bottom: 250px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  font-family: monospace;
-  font-size: 7px;
-  line-height: 7px;
-  font-weight: bold;
-  color: #ff75b5;
-  text-shadow: 0 0 8px rgba(255, 102, 173, 0.9);
-  z-index: 5;
-  pointer-events: none;
-  user-select: none;
-">
-   .::##::.       .::##::.
- .:#%%%%%%#:.   .:#%%%%%%#:.
-:#%%%*++*%%%#:.:#%%%*++*%%%#:
-#%%%+    +%%%###%%%+    +%%%#
-#%%%+    +%%%@@@%%%+    +%%%#
-:#%%%*++*%%%#@@@#%%%*++*%%%#:
- ':#%%%%%%#:'###':#%%%%%%#:'
-   ':::::' .:#%#:. ':::::'
-          .:#%%%#:.
-         .:#%':'%#:.
-        .:#%:' ':%#:.
-       .:#%:'   ':%#:.
-</pre>
+ function drawAsciiRibbon(cx, cy, scale, t) {
+ <script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Ukuran karakter ASCII (atur angka ini jika pita terlalu rapat/renggang)
+  const CHAR_W = 6;
+  const CHAR_H = 10;
+
+  let width, height;
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function drawAsciiRibbon(cx, cy, scale, t) {
+    const sway = Math.sin(t * 2) * 3;
+    const chars = " .,:;-~=+*#%$@";
+    const palette = ['#8f1d4e', '#c93474', '#ff5ca3', '#ff8ec0', '#ffd1e6'];
+    const buffer = new Map();
+
+    function setPixel(x, y, z, lum) {
+      const gx = Math.round(x / CHAR_W) * CHAR_W;
+      const gy = Math.round(y / CHAR_H) * CHAR_H;
+      const key = `${gx},${gy}`;
+      if (!buffer.has(key) || buffer.get(key).z < z) {
+        buffer.set(key, { gx, gy, z, lum });
+      }
+    }
+
+    // 1. EKOR PITA
+    for (let side of [-1, 1]) {
+      for (let u = 0; u <= 1; u += 0.015) {
+        const len = 58 * scale;
+        const wave = Math.sin(u * 4.5 + t * 2) * (1.5 + u * 3.5) * scale;
+        const ex = cx + side * (u * 24 * scale) + wave;
+        const ey = cy + u * len;
+        const halfW = (3.5 + u * 5.5) * scale;
+
+        for (let w = -halfW; w <= halfW; w += CHAR_W * 0.5) {
+          const normW = Math.abs(w) / halfW;
+          if (u > 0.85 && normW < (u - 0.85) * 6) continue;
+          const shadow = Math.min(1, u * 3);
+          const fold = 0.75 + 0.25 * Math.cos(u * 9 - w * 0.25);
+          const lum = Math.max(0.15, Math.min(0.95, shadow * fold));
+          setPixel(ex + w, ey, 1 + u * 0.1, lum);
+        }
+      }
+    }
+
+    // 2. SAYAP PITA (BELAKANG & DEPAN)
+    for (let side of [-1, 1]) {
+      for (let a = 0; a <= Math.PI; a += 0.03) {
+        const loopX = Math.sin(a) * 34 * scale;
+        const loopY = -Math.sin(a * 2) * 5 * scale - 6 * scale;
+        const bandH = (3 + Math.sin(a) * 5) * scale;
+        for (let h = -bandH; h <= bandH; h += CHAR_H * 0.5) {
+          setPixel(cx + side * loopX + sway * 0.3, cy + loopY + h, 2, 0.2 + 0.25 * Math.sin(a));
+        }
+      }
+
+      for (let a = 0; a <= Math.PI; a += 0.025) {
+        const loopX = Math.sin(a) * 38 * scale;
+        const loopY = Math.sin(a * 2) * 6 * scale + 2 * scale;
+        const bandH = (4 + Math.sin(a) * 6.5) * scale;
+        for (let h = -bandH; h <= bandH; h += CHAR_H * 0.5) {
+          const cylinder = 1 - Math.pow(h / (bandH + 0.1), 2) * 0.45;
+          const knotShadow = Math.min(1, Math.sin(a) * 1.4 + 0.2);
+          const lum = Math.max(0.2, Math.min(0.98, cylinder * knotShadow));
+          setPixel(cx + side * loopX + sway * 0.5, cy + loopY + h, 3 + Math.sin(a) * 0.5, lum);
+        }
+      }
+    }
+
+    // 3. SIMPUL TENGAH
+    const knotW = 8.5 * scale;
+    const knotH = 7.5 * scale;
+    for (let dy = -knotH; dy <= knotH; dy += CHAR_H * 0.5) {
+      for (let dx = -knotW; dx <= knotW; dx += CHAR_W * 0.5) {
+        const nx = Math.abs(dx) / knotW;
+        const ny = Math.abs(dy) / knotH;
+        const dist = Math.pow(Math.pow(nx, 2.5) + Math.pow(ny, 2.5), 1 / 2.5);
+        if (dist <= 1) {
+          const wrinkle = 0.88 + 0.12 * Math.sin(dy * 1.2);
+          const dome = 1 - dist * 0.55;
+          const lum = Math.max(0.25, Math.min(0.98, dome * wrinkle));
+          setPixel(cx + dx + sway * 0.4, cy + dy, 4, lum);
+        }
+      }
+    }
+
+    // 4. GAMBAR KE CANVAS
+    ctx.font = `${CHAR_H}px monospace`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    for (const p of buffer.values()) {
+      const cIdx = Math.floor(p.lum * (chars.length - 1));
+      const pIdx = Math.floor(p.lum * (palette.length - 1));
+      ctx.fillStyle = palette[pIdx];
+      ctx.fillText(chars[cIdx], p.gx, p.gy);
+    }
+  }
+
+  // LOOP ANIMASI UTAMA
+  function animate(now) {
+    const t = now * 0.001;
+    ctx.clearRect(0, 0, width, height);
+
+    // Posisi pita di atas tengah layar (ubah 0.22 jika ingin naik/turun, ubah 2.2 untuk ukuran)
+    const scale = Math.min(width / 180, 2.4);
+    drawAsciiRibbon(width / 2, height * 0.22, scale, t);
+
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  // INTERAKSI BUKA AMPLOP
+  const envelope = document.getElementById('envelope-overlay');
+  if (envelope) {
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('opening');
+      setTimeout(() => {
+        envelope.style.display = 'none';
+      }, 900);
+    });
+  }
+
+  // INTERAKSI TOMBOL MUSIK
+  const btnMusic = document.getElementById('btnMusic');
+  const bgMusic = document.getElementById('bgMusic');
+  if (btnMusic && bgMusic) {
+    btnMusic.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        btnMusic.textContent = '⏸ Pause Kamulah Mauku';
+      } else {
+        bgMusic.pause();
+        btnMusic.textContent = '▶ Play Kamulah Mauku';
+      }
+    });
+  }
+</script>
+</body>
+</html>
+
     <div class="bottom-ui">
             <div class="greeting-card">
   <p class="greeting-top">Happy New Year</p>
