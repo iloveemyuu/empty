@@ -176,9 +176,8 @@
 }
     </style>
 </head>
-<body>
-    <div id="envelope-overlay" onclick="openEnvelope()">
-  <div class="envelope-box">
+<div id="envelope-overlay" onclick="openEnvelope()">
+<div class="envelope-box">
     <div class="envelope-flap"></div>
     <div class="envelope-seal">❤</div>
   </div>
@@ -212,7 +211,19 @@
         const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
         const bgMusic = document.getElementById('bgMusic');
         const btnMusic = document.getElementById('btnMusic');
-
+const envOverlay = document.getElementById('envelope-overlay');
+if (envOverlay) {
+  envOverlay.addEventListener('click', () => {
+    envOverlay.classList.add('opening');
+    if (typeof bgMusic !== 'undefined' && bgMusic.paused) {
+      bgMusic.play().catch(() => {});
+      if (btnMusic) btnMusic.textContent = '⏸ Pause — Kamulah Mauku';
+    }
+    setTimeout(() => {
+      envOverlay.classList.add('hidden');
+    }, 500);
+  });
+}
         btnMusic.onclick = (e) => {
         e.stopPropagation();
         if (bgMusic.paused) {
