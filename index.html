@@ -193,102 +193,7 @@
   <div class="envelope-hint">Tap to open...</div>
 </div>
 <canvas id="c"></canvas>
- function drawAsciiRibbon(cx, cy, scale, t) {
- <script>
-  const canvas = document.getElementById('c');
-  const ctx = canvas.getContext('2d');
-
-  // Ukuran karakter ASCII (atur angka ini jika pita terlalu rapat/renggang)
-  const CHAR_W = 6;
-  const CHAR_H = 10;
-
-  let width, height;
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function drawAsciiRibbon(cx, cy, scale, t) {
-    const sway = Math.sin(t * 2) * 3;
-    const chars = " .,:;-~=+*#%$@";
-    const palette = ['#8f1d4e', '#c93474', '#ff5ca3', '#ff8ec0', '#ffd1e6'];
-    const buffer = new Map();
-
-    function setPixel(x, y, z, lum) {
-      const gx = Math.round(x / CHAR_W) * CHAR_W;
-      const gy = Math.round(y / CHAR_H) * CHAR_H;
-      const key = `${gx},${gy}`;
-      if (!buffer.has(key) || buffer.get(key).z < z) {
-        buffer.set(key, { gx, gy, z, lum });
-      }
-    }
-
-    // 1. EKOR PITA
-    for (let side of [-1, 1]) {
-      for (let u = 0; u <= 1; u += 0.015) {
-        const len = 58 * scale;
-        const wave = Math.sin(u * 4.5 + t * 2) * (1.5 + u * 3.5) * scale;
-        const ex = cx + side * (u * 24 * scale) + wave;
-        const ey = cy + u * len;
-        const halfW = (3.5 + u * 5.5) * scale;
-
-        for (let w = -halfW; w <= halfW; w += CHAR_W * 0.5) {
-          const normW = Math.abs(w) / halfW;
-          if (u > 0.85 && normW < (u - 0.85) * 6) continue;
-          const shadow = Math.min(1, u * 3);
-          const fold = 0.75 + 0.25 * Math.cos(u * 9 - w * 0.25);
-          const lum = Math.max(0.15, Math.min(0.95, shadow * fold));
-          setPixel(ex + w, ey, 1 + u * 0.1, lum);
-        }
-      }
-    }
-
-    // 2. SAYAP PITA (BELAKANG & DEPAN)
-    for (let side of [-1, 1]) {
-      for (let a = 0; a <= Math.PI; a += 0.03) {
-        const loopX = Math.sin(a) * 34 * scale;
-        const loopY = -Math.sin(a * 2) * 5 * scale - 6 * scale;
-        const bandH = (3 + Math.sin(a) * 5) * scale;
-        for (let h = -bandH; h <= bandH; h += CHAR_H * 0.5) {
-          setPixel(cx + side * loopX + sway * 0.3, cy + loopY + h, 2, 0.2 + 0.25 * Math.sin(a));
-        }
-      }
-
-      for (let a = 0; a <= Math.PI; a += 0.025) {
-        const loopX = Math.sin(a) * 38 * scale;
-        const loopY = Math.sin(a * 2) * 6 * scale + 2 * scale;
-        const bandH = (4 + Math.sin(a) * 6.5) * scale;
-        for (let h = -bandH; h <= bandH; h += CHAR_H * 0.5) {
-          const cylinder = 1 - Math.pow(h / (bandH + 0.1), 2) * 0.45;
-          const knotShadow = Math.min(1, Math.sin(a) * 1.4 + 0.2);
-          const lum = Math.max(0.2, Math.min(0.98, cylinder * knotShadow));
-          setPixel(cx + side * loopX + sway * 0.5, cy + loopY + h, 3 + Math.sin(a) * 0.5, lum);
-        }
-      }
-    }
-
-    // 3. SIMPUL TENGAH
-    const knotW = 8.5 * scale;
-    const knotH = 7.5 * scale;
-    for (let dy = -knotH; dy <= knotH; dy += CHAR_H * 0.5) {
-      for (let dx = -knotW; dx <= knotW; dx += CHAR_W * 0.5) {
-        const nx = Math.abs(dx) / knotW;
-        const ny = Math.abs(dy) / knotH;
-        const dist = Math.pow(Math.pow(nx, 2.5) + Math.pow(ny, 2.5), 1 / 2.5);
-        if (dist <= 1) {
-          const wrinkle = 0.88 + 0.12 * Math.sin(dy * 1.2);
-          const dome = 1 - dist * 0.55;
-          const lum = Math.max(0.25, Math.min(0.98, dome * wrinkle));
-          setPixel(cx + dx + sway * 0.4, cy + dy, 4, lum);
-        }
-      }
-    }
-
-    // 4. GAMBAR KE CANVAS
-    ctx.font = `${CHAR_H}px monospace`;
-    ctx.textBaseline = 'middle';
+     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     for (const p of buffer.values()) {
       const cIdx = Math.floor(p.lum * (chars.length - 1));
@@ -528,122 +433,413 @@ if (envOverlay) {
         if (isSpot) { r = 128; g = 14; b = 56; lum = 0.92; }
         plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, `rgb(${r},${g},${b})`);
         }
-        }
+                <div class="bottom-ui">
+        <div class="greeting-card">
+            <p class="greeting-top">Happy New Year</p>
+            <p class="greeting-name">Kaila</p>
+            <p class="greeting-msg">
+                I hope this year brings you more happiness than the last. I'm sorry for what I did to you, and I'm sorry if I ever hurt you or made you sad. Thanks for coming into my life last year, you're the best gift I could have asked for. I appreciate all the love, joy, and everything else you gave me. Thank you for being the most genuine person I've ever met.
+            </p>
+        </div>
+        <button class="play-btn" id="btnMusic">♪ Play Kamulah Mauku</button>
+        <audio id="bgMusic" src="lagu.mp3" loop></audio>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+        const bgMusic = document.getElementById('bgMusic');
+        const btnMusic = document.getElementById('btnMusic');
+
+        btnMusic.onclick = (e) => {
+            e.stopPropagation();
+            if (bgMusic.paused) {
+                bgMusic.play();
+                btnMusic.textContent = '❚❚ Pause — Kamulah Mauku';
+            } else {
+                bgMusic.pause();
+                btnMusic.textContent = '♪ Play Kamulah Mauku';
+            }
+        };
+
+        const CHAR_W = 4, CHAR_H = 7, CHARS = " .:-=+*#%@";
+        let cols, rows, grid, colorGrid, time = 0, grow = 0, sparkles = [], hearts = [];
+
+        function initSparkles() {
+            const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
+            sparkles = Array.from({ length: 75 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: 1.4 + Math.random() * 2.5,
+                phase: Math.random() * Math.PI * 2,
+                speed: 1.5 + Math.random() * 2.5,
+                driftY: -0.15 - Math.random() * 0.25,
+                isStar: Math.random() > 0.4,
+                color: palette[Math.floor(Math.random() * palette.length)]
+            }));
         }
 
-        // Benang sari menyebar dari tengah bunga yang mekar
-        if (openEase > 0.45) {
-        plot(hx, hy, 0.98, '#6e0d30');
-        for (let st = 0; st < 5; st++) {
-        const sa = rot + (st * Math.PI * 2) / 5 + 0.3;
-        const sl = 4.6 * scale * openEase;
-        plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.96, '#ffe066');
+        function spawnHearts(x, y, count = 45) {
+            const heartColors = ['#ff2a85', '#ff5ca3', '#e02472', '#ff85c0', '#c91863'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.2 + Math.random() * 5.5;
+                hearts.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.2,
+                    size: 13 + Math.random() * 14,
+                    alpha: 1,
+                    color: heartColors[Math.floor(Math.random() * heartColors.length)],
+                    wobble: Math.random() * 10
+                });
+            }
         }
+
+        const envelope = document.getElementById('envelope-overlay');
+        if (envelope) {
+            envelope.addEventListener('click', () => {
+                spawnHearts(canvas.width / 2, canvas.height / 2, 45);
+                envelope.classList.add('opening');
+                setTimeout(() => {
+                    envelope.style.display = 'none';
+                }, 900);
+            });
         }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            cols = Math.floor(canvas.width / CHAR_W);
+            rows = Math.floor(canvas.height / CHAR_H);
+            grid = new Float32Array(cols * rows);
+            colorGrid = new Array(cols * rows);
+            initSparkles();
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        canvas.onclick = () => { grow = 0; };
+
+        function drawPinkWhiteBackground() {
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#fff7fa');
+            grad.addColorStop(0.5, '#ffd9e8');
+            grad.addColorStop(1, '#ffedf4');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            sparkles.forEach((sp) => {
+                sp.y += sp.driftY;
+                if (sp.y < -10) { sp.y = canvas.height + 10; sp.x = Math.random() * canvas.width; }
+                const blink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(time * sp.speed + sp.phase), 2);
+                ctx.save();
+                ctx.globalAlpha = blink * 0.75;
+                ctx.fillStyle = sp.color;
+                ctx.shadowColor = '#ffffff';
+                ctx.shadowBlur = 8;
+
+                if (sp.isStar) {
+                    const r = sp.size * (1.8 + blink * 1.4);
+                    ctx.beginPath();
+                    ctx.moveTo(sp.x, sp.y - r);
+                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x + r, sp.y);
+                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y + r);
+                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x - r, sp.y);
+                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y - r);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            });
+        }
+
+        function drawHeartsOverlay() {
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                const h = hearts[i];
+                h.x += h.vx + Math.sin(time * 3 + h.wobble) * 0.6;
+                h.y += h.vy;
+                h.vy += 0.08;
+                h.alpha -= 0.007;
+
+                if (h.alpha <= 0) {
+                    hearts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = h.alpha;
+                ctx.fillStyle = h.color;
+                ctx.font = `${h.size}px serif`;
+                ctx.fillText('♥', h.x, h.y);
+                ctx.restore();
+            }
+        }
+
+        function plot(x, y, lum, color) {
+            const ix = Math.round(x), iy = Math.round(y);
+            if (ix < 0 || ix >= cols || iy < 0 || iy >= rows) return;
+            const idx = iy * cols + ix;
+            if (lum > grid[idx]) { grid[idx] = lum; colorGrid[idx] = color; }
+        }
+
+        function drawAsciiRibbon3D(cx, cy, scale, t, prog) {
+            if (prog <= 0.1) return;
+            const ease = Math.min(1, (prog - 0.1) / 0.5);
+            const s = scale * (0.4 + 0.6 * ease);
+            const sway = Math.sin(t * 1.8) * 0.8;
+            const palette = ['#7a133d', '#b82560', '#e84384', '#ff75ae', '#ffb8d6'];
+
+            function plotRibbon(rx, ry, lum) {
+                const pIdx = Math.max(0, Math.min(palette.length - 1, Math.floor(lum * palette.length)));
+                plot(rx, ry, lum, palette[pIdx]);
+            }
+
+            for (let side of [-1, 1]) {
+                for (let u = 0; u <= 1; u += 0.02) {
+                    const len = 14 * s;
+                    const wave = Math.sin(u * 4.5 + t * 2) * (0.4 + u * 0.9) * s;
+                    const ex = cx + side * (u * 7.5 * s) + wave;
+                    const ey = cy + u * len;
+                    const halfW = (1.1 + u * 1.6) * s;
+
+                    for (let w = -halfW; w <= halfW; w += 0.35) {
+                        const normW = Math.abs(w) / halfW;
+                        if (u > 0.82 && normW < (u - 0.82) * 5.5) continue;
+                        const shadow = Math.min(1, 0.35 + u * 1.5);
+                        const fold = 0.72 + 0.28 * Math.cos(u * 8 - w * 0.8);
+                        const lum = Math.max(0.25, Math.min(0.96, shadow * fold));
+                        plotRibbon(ex + w, ey, lum);
+                    }
+                }
+            }
+
+            for (let side of [-1, 1]) {
+                for (let a = 0; a <= Math.PI; a += 0.04) {
+                    const loopX = Math.sin(a) * 10.5 * s;
+                    const loopY = -Math.sin(a * 2) * 1.4 * s - 1.5 * s;
+                    const bandH = (1.0 + Math.sin(a) * 1.5) * s;
+                    for (let h = -bandH; h <= bandH; h += 0.35) {
+                        plotRibbon(cx + side * loopX + sway * 0.4, cy + loopY + h, 0.28 + 0.2 * Math.sin(a));
+                    }
+                }
+
+                for (let a = 0; a <= Math.PI; a += 0.03) {
+                    const loopX = Math.sin(a) * 11.8 * s;
+                    const loopY = Math.sin(a * 2) * 1.6 * s + 0.4 * s;
+                    const bandH = (1.2 + Math.sin(a) * 1.9) * s;
+                    for (let h = -bandH; h <= bandH; h += 0.32) {
+                        const cylinder = 1 - Math.pow(h / (bandH + 0.1), 2) * 0.42;
+                        const knotShadow = Math.min(1, Math.sin(a) * 1.3 + 0.25);
+                        const lum = Math.max(0.35, Math.min(0.98, cylinder * knotShadow));
+                        plotRibbon(cx + side * loopX + sway * 0.7, cy + loopY + h, lum);
+                    }
+                }
+            }
+
+            const knotW = 2.6 * s, knotH = 2.1 * s;
+            for (let dy = -knotH; dy <= knotH; dy += 0.3) {
+                for (let dx = -knotW; dx <= knotW; dx += 0.3) {
+                    const nx = Math.abs(dx) / knotW, ny = Math.abs(dy) / knotH;
+                    const dist = Math.pow(Math.pow(nx, 2.5) + Math.pow(ny, 2.5), 1 / 2.5);
+                    if (dist <= 1) {
+                        const wrinkle = 0.85 + 0.15 * Math.sin(dy * 3.5);
+                        const dome = 1 - dist * 0.45;
+                        const lum = Math.max(0.45, Math.min(0.99, dome * wrinkle));
+                        plotRibbon(cx + dx + sway * 0.5, cy + dy, lum);
+                    }
+                }
+            }
+        }
+                    function drawStem(x0, y0, x1, y1, prog, thick, t) {
+            const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
+            for (let i = 0; i <= maxS; i++) {
+                const u = i / steps;
+                const sway = Math.sin(t * 1.3 + u * 2.0) * (u * u * 1.8);
+                const cx = x0 + (x1 - x0) * u + sway, cy = y0 + (y1 - y0) * u;
+                const wNow = thick * (1.25 - u * 0.45);
+                for (let dx = -wNow; dx <= wNow; dx += 0.5) {
+                    const lum = (1 - (Math.abs(dx) / (wNow + 0.5)) * 0.55) * (0.45 + 0.52 * u);
+                    plot(cx + dx, cy, lum, `rgb(${Math.floor(22 + u * 35)},${Math.floor(95 + u * 85)},${Math.floor(20 + u * 32)})`);
+                }
+            }
+            const endU = Math.min(1, prog);
+            return {
+                x: x0 + (x1 - x0) * endU + Math.sin(t * 1.3 + endU * 2.0) * (endU * endU * 1.8),
+                y: y0 + (y1 - y0) * endU
+            };
+        }
+
+        function drawLeaf(bx, by, angle, len, widthScale, prog, t) {
+            if (prog <= 0) return;
+            const steps = 42, maxS = Math.floor(steps * Math.min(1, prog));
+            for (let i = 0; i <= maxS; i++) {
+                const u = i / steps;
+                const bend = angle + u * 0.38 * Math.sign(angle) + Math.sin(t * 1.6 + u * 2.8) * 0.05;
+                const lx = bx + Math.sin(bend) * (len * u), ly = by - Math.cos(bend) * (len * u);
+                const wMax = Math.sin(u * Math.PI) * widthScale;
+                for (let w = -wMax; w <= wMax; w += 0.4) {
+                    plot(lx + w, ly, 0.8 - Math.abs(w) * 0.1, Math.abs(w) < 0.4 ? '#3fa339' : '#1e631e');
+                }
+            }
+        }
+
+        function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
+            if (bloom <= 0.05) return;
+            const openEase = 1 - Math.pow(1 - bloom, 3);
+
+            for (let p = 0; p < 6; p++) {
+                const isInner = p % 2 === 1;
+                const targetAngle = rot + (p * Math.PI / 3);
+                const currentAngle = rot + (targetAngle - rot) * (0.25 + 0.75 * openEase);
+                const pLen = ((isInner ? 12.0 : 13.8) * scale) * (0.3 + 0.7 * openEase);
+
+                for (let s = 0; s <= 30; s++) {
+                    const u = s / 30;
+                    const curl = currentAngle + Math.sin(u * Math.PI * 0.9) * 0.28 * openEase * (isInner ? -1 : 1);
+                    const px = hx + Math.sin(curl) * pLen * u;
+                    const py = hy - Math.cos(curl) * pLen * u * 0.86;
+                    const pw = Math.pow(Math.sin(u * Math.PI), 0.8) * (isInner ? 3.5 : 4.1) * scale * openEase;
+
+                    for (let w = -pw; w <= pw; w += 0.38) {
+                        const dMid = Math.abs(w) / (pw || 1);
+                        const isSpot = u > 0.14 && u < 0.5 && dMid < 0.55 && ((s + Math.round(w * 2.5)) % 4 === 0);
+                        let r = 245, g, b;
+                        if (tone === 'hot') {
+                            g = Math.floor(24 + u * 95 + dMid * 45);
+                            b = Math.floor(115 + u * 75 + dMid * 30);
+                        } else if (tone === 'coral') {
+                            g = Math.floor(65 + u * 95 + dMid * 40);
+                            b = Math.floor(130 + u * 65 + dMid * 25);
+                        } else {
+                            g = Math.floor(42 + u * 110 + dMid * 45);
+                            b = Math.floor(148 + u * 60 + dMid * 20);
+                        }
+                        let lum = (isInner ? 0.82 : 0.74) + 0.22 * u - dMid * 0.14;
+                        if (dMid > 0.82) { r = 255; g = 185; b = 215; lum = 0.95; }
+                        if (isSpot) { r = 128; g = 14; b = 56; lum = 0.92; }
+                        plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, `rgb(${r},${g},${b})`);
+                    }
+                }
+            }
+
+            if (openEase > 0.45) {
+                plot(hx, hy, 0.98, '#6e0d30');
+                for (let st = 0; st < 5; st++) {
+                    const sa = rot + (st * Math.PI * 2) / 5 + 0.3;
+                    const sl = 4.6 * scale * openEase;
+                    plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.96, '#e69900');
+                }
+            }
         }
 
         function drawGerbera(hx, hy, bloom, palette) {
-        if (bloom <= 0.15) return;
-        const openEase = 1 - Math.pow(1 - bloom, 3);
-        const petals = 18, rad = 6.6 * openEase;
-        for (let i = 0; i < petals; i++) {
-        const ang = (i / petals) * Math.PI * 2 + Math.sin(time + i) * 0.03;
-        for (let s = 2; s <= 10; s++) {
-        const u = s / 10;
-        const px = hx + Math.cos(ang) * rad * u, py = hy + Math.sin(ang) * rad * u * 0.84;
-        plot(px, py, 0.78 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
-        plot(px + 0.4, py, 0.75 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
-        }
-        }
-        for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
-        for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
-        const d = Math.hypot(dx, dy);
-        if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.98, d < 0.9 ? '#4a1c12' : '#ffcf40');
-        }
-        }
+            if (bloom <= 0.15) return;
+            const openEase = 1 - Math.pow(1 - bloom, 3);
+            const petals = 18, rad = 6.6 * openEase;
+            for (let i = 0; i < petals; i++) {
+                const ang = (i / petals) * Math.PI * 2 + Math.sin(time + i) * 0.03;
+                for (let s = 2; s <= 10; s++) {
+                    const u = s / 10;
+                    const px = hx + Math.cos(ang) * rad * u, py = hy + Math.sin(ang) * rad * u * 0.84;
+                    plot(px, py, 0.78 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
+                    plot(px + 0.4, py, 0.75 + u * 0.2, u > 0.65 ? palette.tip : palette.main);
+                }
+            }
+            for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
+                for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
+                    const d = Math.hypot(dx, dy);
+                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.98, d < 0.9 ? '#4a1c12' : '#e6a800');
+                }
+            }
         }
 
         function drawWhiteCluster(hx, hy, bloom) {
-        if (bloom <= 0.15) return;
-        const dots = [[0,0], [-2.5,-1.5], [2.5,-1.5], [-2.7,1.5], [2.7,1.5], [0,-2.7], [0,2.5]];
-        dots.forEach(([dx, dy], i) => {
-        plot(hx + dx * bloom, hy + dy * bloom, 0.95, i === 0 ? '#ffe082' : '#ffffff');
-        });
+            if (bloom <= 0.15) return;
+            const dots = [[0,0], [-2.5,-1.5], [2.5,-1.5], [-2.7,1.5], [2.7,1.5], [0,-2.7], [0,2.5]];
+            dots.forEach(([dx, dy], i) => {
+                plot(hx + dx * bloom, hy + dy * bloom, 0.95, i === 0 ? '#e69900' : '#ff4d94');
+            });
         }
 
         const gColors = [
-        { main: '#ff6f3c', tip: '#ff9a66' },
-        { main: '#ffbe0b', tip: '#ffe066' },
-        { main: '#ff2e7e', tip: '#ff75aa' },
-        { main: '#ff5d8f', tip: '#ffa6c1' },
-        { main: '#ff8533', tip: '#ffb380' }
+            { main: '#f0551d', tip: '#ff7b47' },
+            { main: '#e6a100', tip: '#ffbe0b' },
+            { main: '#e61968', tip: '#ff4d94' },
+            { main: '#e84377', tip: '#ff7aa4' },
+            { main: '#eb6c1e', tip: '#ff964f' }
         ];
 
-        // Posisi buket lebih menyebar luas & rimbun
         const stems = [
-        { dx: -24, h: 0.45, rot: -0.45, delay: 0.08, scale: 0.92, type: 'lily', tone: 'coral' },
-        { dx: -10, h: 0.59, rot: -0.18, delay: 0.02, scale: 1.06, type: 'lily', tone: 'hot' },
-        { dx: 11,  h: 0.57, rot:  0.22, delay: 0.04, scale: 1.04, type: 'lily', tone: 'magenta' },
-        { dx: 25,  h: 0.44, rot:  0.48, delay: 0.10, scale: 0.94, type: 'lily', tone: 'coral' },
-        { dx: -16, h: 0.36, rot: -0.32, delay: 0.11, scale: 0.96, type: 'lily', tone: 'magenta' },
-        { dx: 0,   h: 0.43, rot:  0.05, delay: 0.06, scale: 1.08, type: 'lily', tone: 'hot' },
-        { dx: 17,  h: 0.35, rot:  0.36, delay: 0.13, scale: 0.95, type: 'lily', tone: 'hot' },
-        { dx: -30, h: 0.40, delay: 0.12, type: 'gerbera', pal: gColors[0] },
-        { dx: -19, h: 0.53, delay: 0.11, type: 'gerbera', pal: gColors[1] },
-        { dx: 0,   h: 0.54, delay: 0.10, type: 'gerbera', pal: gColors[2] },
-        { dx: 20,  h: 0.52, delay: 0.12, type: 'gerbera', pal: gColors[3] },
-        { dx: 30,  h: 0.39, delay: 0.13, type: 'gerbera', pal: gColors[4] },
-        { dx: -26, h: 0.50, delay: 0.15, type: 'white' },
-        { dx: -13, h: 0.48, delay: 0.16, type: 'white' },
-        { dx: 14,  h: 0.47, delay: 0.16, type: 'white' },
-        { dx: -22, h: 0.32, delay: 0.17, type: 'white' },
-        { dx: -8,  h: 0.33, delay: 0.18, type: 'white' },
-        { dx: 9,   h: 0.32, delay: 0.18, type: 'white' }
+            { dx: -24, h: 0.45, rot: -0.45, delay: 0.08, scale: 0.92, type: 'lily', tone: 'coral' },
+            { dx: -10, h: 0.59, rot: -0.18, delay: 0.02, scale: 1.06, type: 'lily', tone: 'hot' },
+            { dx: 11,  h: 0.57, rot:  0.22, delay: 0.04, scale: 1.04, type: 'lily', tone: 'magenta' },
+            { dx: 25,  h: 0.44, rot:  0.48, delay: 0.10, scale: 0.94, type: 'lily', tone: 'coral' },
+            { dx: -16, h: 0.36, rot: -0.32, delay: 0.11, scale: 0.96, type: 'lily', tone: 'magenta' },
+            { dx: 0,   h: 0.43, rot:  0.05, delay: 0.06, scale: 1.08, type: 'lily', tone: 'hot' },
+            { dx: 17,  h: 0.35, rot:  0.36, delay: 0.13, scale: 0.95, type: 'lily', tone: 'hot' },
+            { dx: -30, h: 0.40, delay: 0.12, type: 'gerbera', pal: gColors[0] },
+            { dx: -19, h: 0.53, delay: 0.11, type: 'gerbera', pal: gColors[1] },
+            { dx: 0,   h: 0.54, delay: 0.10, type: 'gerbera', pal: gColors[2] },
+            { dx: 20,  h: 0.52, delay: 0.12, type: 'gerbera', pal: gColors[3] },
+            { dx: 30,  h: 0.39, delay: 0.13, type: 'gerbera', pal: gColors[4] },
+            { dx: -26, h: 0.50, delay: 0.15, type: 'white' },
+            { dx: -13, h: 0.48, delay: 0.16, type: 'white' },
+            { dx: 14,  h: 0.47, delay: 0.16, type: 'white' },
+            { dx: -22, h: 0.32, delay: 0.17, type: 'white' },
+            { dx: -8,  h: 0.33, delay: 0.18, type: 'white' },
+            { dx: 9,   h: 0.32, delay: 0.18, type: 'white' }
         ];
 
         function render() {
-        time += 0.025;
-        if (grow < 1) grow += 0.005;
-        grid.fill(0);
+            time += 0.025;
+            if (grow < 1) grow += 0.005;
+            grid.fill(0);
 
-        const baseX = cols / 2, baseY = rows - 22;
+            const baseX = cols / 2, baseY = rows - 22;
 
-        if (grow > 0.15) {
-        const lp = Math.min(1, (grow - 0.15) / 0.55);
-        [-1.2, -0.92, -0.65, -0.35, 0.35, 0.65, 0.92, 1.2].forEach((ang, i) => {
-        drawLeaf(baseX + (i - 3.5) * 1.5, baseY - rows * 0.15, ang, 20, 3.0, lp, time + i);
-        });
-        }
+            if (grow > 0.15) {
+                const lp = Math.min(1, (grow - 0.15) / 0.55);
+                [-1.2, -0.92, -0.65, -0.35, 0.35, 0.65, 0.92, 1.2].forEach((ang, i) => {
+                    drawLeaf(baseX + (i - 3.5) * 1.5, baseY - rows * 0.15, ang, 20, 3.0, lp, time + i);
+                });
+            }
 
-        stems.forEach((st, idx) => {
-        const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
-        const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
-        const startX = baseX + (st.dx * 0.08);
-        const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' ? 1.4 : 0.85, time);
-        if (stemP > 0.3 && idx % 2 === 0) {
-        drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 13, 2.6, (stemP - 0.3) / 0.7, time);
-        }
-        if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
-        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP, st.pal);
-        else drawWhiteCluster(tip.x, tip.y, bloomP);
-        });
+            stems.forEach((st, idx) => {
+                const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
+                const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
+                const startX = baseX + (st.dx * 0.08);
+                const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' ? 1.4 : 0.85, time);
+                if (stemP > 0.3 && idx % 2 === 0) {
+                    drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 13, 2.6, (stemP - 0.3) / 0.7, time);
+                }
+                if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
+                else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP, st.pal);
+                else drawWhiteCluster(tip.x, tip.y, bloomP);
+            });
 
-        drawPinkBlinkBackground();
-        ctx.font = `bold ${CHAR_H}px monospace`;
-        ctx.textBaseline = 'top';
+            drawAsciiRibbon3D(baseX, baseY - rows * 0.13, 1.15, time, grow);
 
-        for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-        const idx = y * cols + x, val = grid[idx];
-        if (val > 0.05) {
-        ctx.fillStyle = colorGrid[idx] || '#ff66a3';
-        ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
-        }
-        }
-        }
-        requestAnimationFrame(render);
+            drawPinkWhiteBackground();
+            ctx.font = `bold ${CHAR_H}px monospace`;
+            ctx.textBaseline = 'top';
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    const idx = y * cols + x, val = grid[idx];
+                    if (val > 0.05) {
+                        ctx.fillStyle = colorGrid[idx] || '#e84384';
+                        ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
+                    }
+                }
+            }
+
+            drawHeartsOverlay();
+            requestAnimationFrame(render);
         }
         render();
     </script>
 </body>
 </html>
+
