@@ -249,7 +249,7 @@
             }
         };
 
-        const CHAR_W = 4, CHAR_H = 7, CHARS = " .:-=+*#%@";
+        const CHAR_W = 6, CHAR_H = 10, CHARS = " .:-=+*#%@";
         let cols, rows, grid, colorGrid, time = 0, grow = 0, sparkles = [], hearts = [];
 
         function initSparkles() {
@@ -634,12 +634,12 @@ function drawGerbera(hx, hy, bloom, palette) {
 
         function render() {
     time += 0.025;
-    if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.005;
+  if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.008;
     const isOpened = !envEl || envEl.classList.contains('opening') || envEl.style.display === 'none';
     if (isOpened && grow < 1) grow += 0.005;
     grid.fill(0);
 
-            const baseX = cols / 2, baseY = rows - 22;
+            const baseX = cols / 2, baseY = Math.floor(rows * 0.62);
 
             if (grow > 0.15) {
                 const lp = Math.min(1, (grow - 0.15) / 0.55);
