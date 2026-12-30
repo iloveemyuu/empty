@@ -424,23 +424,26 @@
             }
         }
         function drawStem(x0, y0, x1, y1, prog, thick, t) {
-            const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
-            for (let i = 0; i <= maxS; i++) {
-                const u = i / steps;
-                const sway = Math.sin(t * 1.3 + u * 2.0) * (u * u * 1.8);
-                const cx = x0 + (x1 - x0) * u + sway, cy = y0 + (y1 - y0) * u;
-                const wNow = thick * (1.25 - u * 0.45);
-                for (let dx = -wNow; dx <= wNow; dx += 0.5) {
-                    const lum = (1 - (Math.abs(dx) / (wNow + 0.5)) * 0.55) * (0.45 + 0.52 * u);
-                    plot(cx + dx, cy, lum, `rgb(${Math.floor(22 + u * 35)},${Math.floor(95 + u * 85)},${Math.floor(20 + u * 32)})`);
-                }
-            }
-            const endU = Math.min(1, prog);
-            return {
-                x: x0 + (x1 - x0) * endU + Math.sin(t * 1.3 + endU * 2.0) * (endU * endU * 1.8),
-                y: y0 + (y1 - y0) * endU
-            };
+    const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
+    for (let i = 0; i <= maxS; i++) {
+        const u = i / steps;
+        const sway = Math.sin(t * 1.3 + u * 2.0) * (u * u * 1.8);
+        const cx = x0 + (x1 - x0) * u + sway, cy = y0 + (y1 - y0) * u;
+        const wNow = thick * (1.25 - u * 0.45);
+        for (let dx = -wNow; dx <= wNow; dx += 0.5) {
+            const lum = (1 - (Math.abs(dx) / (wNow + 0.5)) * 0.35) * (0.45 + 0.52 * u);
+            const r = Math.floor(22 + u * 35);
+            const g = Math.floor(95 + u * 85);
+            const b = Math.floor(20 + u * 30);
+            plot(cx + dx, cy, lum, 'rgb(' + r + ',' + g + ',' + b + ')');
         }
+    }
+    const endU = Math.min(1, prog);
+    return {
+        x: x0 + (x1 - x0) * endU + Math.sin(t * 1.3 + endU * 2.0) * (endU * endU * 1.8),
+        y: y0 + (y1 - y0) * endU
+    };
+}
 
         function drawLeaf(bx, by, angle, len, widthScale, prog, t) {
             if (prog <= 0) return;
@@ -604,7 +607,7 @@ function drawGerbera(hx, hy, bloom, palette) {
             { dx: -8,  h: 0.33, delay: 0.18, type: 'white' },
             { dx: 9,   h: 0.32, delay: 0.18, type: 'white' }
         ];
-
+if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.
         function render() {
     time += 0.025;
     if (grow < 1) grow += 0.008; 
