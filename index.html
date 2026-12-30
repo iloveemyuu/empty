@@ -229,132 +229,104 @@
         <button class="play-btn" id="btnMusic">♪ Play Kamulah Mauku</button>
         <audio id="bgMusic" src="lagu.mp3" loop></audio>
     </div>
+  <script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const bgMusic = document.getElementById('bgMusic');
+  const btnMusic = document.getElementById('btnMusic');
 
-    <script>
-        window.onerror = function(msg, url, line) {
-  alert('Error baris ' + line + ': ' + msg);
-};
-        const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
-        const bgMusic = document.getElementById('bgMusic');
-        const btnMusic = document.getElementById('btnMusic');
+  btnMusic.onclick = (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      bgMusic.play();
+      btnMusic.textContent = '⏸ Pause - Kamulah Mauku';
+    } else {
+      bgMusic.pause();
+      btnMusic.textContent = '▶ Play Kamulah Mauku';
+    }
+  };
 
-        btnMusic.onclick = (e) => {
-            e.stopPropagation();
-            if (bgMusic.paused) {
-                bgMusic.play();
-                btnMusic.textContent = '❚❚ Pause — Kamulah Mauku';
-            } else {
-                bgMusic.pause();
-                btnMusic.textContent = '♪ Play Kamulah Mauku';
-            }
-        };
+  const CHAR_W = 5, CHAR_H = 8, CHARS = " .:-=+*#%@";
+  let cols, rows, grid, colorGrid;
+  let time = 0, grow = 0, sparkles = [], hearts = [];
 
-        const CHAR_W = 6, CHAR_H = 10, CHARS = " .:-=+*#%@";
-        let cols, rows, grid, colorGrid, time = 0, grow = 0, sparkles = [], hearts = [];
+  function initSparkles() {
+    const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
+    sparkles = Array.from({ length: 75 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: 1.4 + Math.random() * 2.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1.5 + Math.random() * 2.5,
+      driftY: -0.15 - Math.random() * 0.25,
+      isStar: Math.random() > 0.4,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    }));
+  }
 
-        function initSparkles() {
-            const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
-            sparkles = Array.from({ length: 75 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: 1.4 + Math.random() * 2.5,
-                phase: Math.random() * Math.PI * 2,
-                speed: 1.5 + Math.random() * 2.5,
-                driftY: -0.15 - Math.random() * 0.25,
-                isStar: Math.random() > 0.4,
-                color: palette[Math.floor(Math.random() * palette.length)]
-            }));
-        }
-                    
-                 function spawnHearts(x, y, count = 45) {
+  function spawnHearts(x, y, count = 45) {
     const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
     for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 1 + Math.random() * 4;
-                hearts.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.5,
-            size: 6 + Math.random() * 8,
-            alpha: 1,
-            wobble: Math.random() * Math.PI * 2,
-            color: palette[Math.floor(Math.random() * palette.length)]
-        });
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1 + Math.random() * 4;
+      hearts.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 8 + Math.random() * 8,
+        alpha: 1,
+        wobble: Math.random() * Math.PI * 2,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+  }
 
-const envelope = document.getElementById('envelope-overlay');
-if (envelope) {
-    envelope.addEventListener('click', () => {
-        if (bgMusic && bgMusic.paused) {
-            bgMusic.play().then(() => {
-                if (btnMusic) btnMusic.textContent = '⏸ Pause - Kamulah Mauku';
-            }).catch(() => {});
-        }
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / CHAR_W);
+    rows = Math.floor(canvas.height / CHAR_H);
+    grid = new Float32Array(cols * rows);
+    colorGrid = new Array(cols * rows);
+    initSparkles();
+  }
+  window.addEventListener('resize', resize);
+  resize();
 
-        spawnHearts(canvas.width / 2, canvas.height / 2, 45);
-        envelope.classList.add('opening');
-        setTimeout(() => {
-            envelope.style.display = 'none';
-        }, 900);
+  function drawPinkWhiteBackground() {
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, '#fff7fa');
+    grad.addColorStop(0.5, '#ffd9e8');
+    grad.addColorStop(1, '#ffedf4');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    sparkles.forEach((sp) => {
+      sp.y += sp.driftY;
+      if (sp.y < -10) { sp.y = canvas.height + 10; sp.x = Math.random() * canvas.width; }
+      const blink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(time * sp.speed + sp.phase), 2);
+      ctx.save();
+      ctx.globalAlpha = blink * 0.75;
+      ctx.fillStyle = sp.color;
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 8;
+      if (sp.isStar) {
+        const r = sp.size * (1.8 + blink * 1.4);
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y - r);
+        ctx.quadraticCurveTo(sp.x, sp.y, sp.x + r, sp.y);
+        ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y + r);
+        ctx.quadraticCurveTo(sp.x, sp.y, sp.x - r, sp.y);
+        ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y - r);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     });
-}
-    window.addEventListener('load', () => {
-            if (bgMusic && bgMusic.paused) {
-                bgMusic.play().then(() => {
-                    if (btnMusic) btnMusic.textContent = '❚❚ Pause — Kamulah Mauku';
-                }).catch(() => {});
-            }
-        });
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            cols = Math.floor(canvas.width / CHAR_W);
-            rows = Math.floor(canvas.height / CHAR_H);
-            grid = new Float32Array(cols * rows);
-            colorGrid = new Array(cols * rows);
-            initSparkles();
-        }
-        window.addEventListener('resize', resize);
-        resize();
-        canvas.onclick = () => { grow = 0; };
-
-        function drawPinkWhiteBackground() {
-            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            grad.addColorStop(0, '#fff7fa');
-            grad.addColorStop(0.5, '#ffd9e8');
-            grad.addColorStop(1, '#ffedf4');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            sparkles.forEach((sp) => {
-                sp.y += sp.driftY;
-                if (sp.y < -10) { sp.y = canvas.height + 10; sp.x = Math.random() * canvas.width; }
-                const blink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(time * sp.speed + sp.phase), 2);
-                ctx.save();
-                ctx.globalAlpha = blink * 0.75;
-                ctx.fillStyle = sp.color;
-                ctx.shadowColor = '#ffffff';
-                ctx.shadowBlur = 8;
-
-                if (sp.isStar) {
-                    const r = sp.size * (1.8 + blink * 1.4);
-                    ctx.beginPath();
-                    ctx.moveTo(sp.x, sp.y - r);
-                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x + r, sp.y);
-                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y + r);
-                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x - r, sp.y);
-                    ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y - r);
-                    ctx.fill();
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            });
-        }
-
+  }
         function drawHeartsOverlay() {
             for (let i = hearts.length - 1; i >= 0; i--) {
                 const h = hearts[i];
