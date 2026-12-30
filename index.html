@@ -607,8 +607,8 @@ function drawGerbera(hx, hy, bloom, palette) {
 
         function render() {
     time += 0.025;
-    if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.008;
-    grid.fill(0);
+    const env = document.getElementById('envelope-overlay');
+if ((!env || env.style.display === 'none' || getComputedStyle(env).display === 'none' || getComputedStyle(env).opacity === '0') && grow < 1) grow += 0.008;
 
     const baseX = cols / 2, baseY = Math.floor(rows * 0.75);
       if (grow > 0.15) {
