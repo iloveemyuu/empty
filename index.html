@@ -560,48 +560,48 @@ function drawGerbera(hx, hy, bloom, palette) {
             }
         }
 
-        function drawWhiteCluster(hx, hy, bloom) {
+                function drawWhiteCluster(hx, hy, bloom) {
             if (bloom <= 0.15) return;
-            const dots = [, [-2.5,-1.5], [2.5,-1.3], [-2.7,1.3],, [0,-2.7],];
+            const dots = [[0, 0], [-2.5, -1.5], [2.5, -1.3], [-2.7, 1.3], [2.7, 1.5], [0, -2.7]];
             dots.forEach(([dx, dy], i) => {
                 plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#cc7a00' : '#e67e00');
             });
         }
 
-        // Palet Gerbera Warna-Warni (Tanpa Pink)
-        const gColors = [
-            { main: '#e63900', tip: '#ff7043' }, // Oranye Terang
-            { main: '#d48800', tip: '#ffc107' }, // Kuning Emas
-            { main: '#c62828', tip: '#ef5350' }, // Merah Cerah
-            { main: '#6a1b9a', tip: '#ab47bc' }, // Ungu Violet
-            { main: '#00838f', tip: '#26c6da' }  // Biru Tosca Cerah
-        ];
+    // Palet Gerbera Warna-Warni (Tanpa Pink)
+    const gColors = [
+      { main: '#e63900', tip: '#ff7043' }, // Oranye Terang
+      { main: '#d48800', tip: '#ffc107' }, // Kuning Emas
+      { main: '#c62828', tip: '#ef5350' }, // Merah Cerah
+      { main: '#6a1b9a', tip: '#ab47bc' }, // Ungu Violet
+      { main: '#00838f', tip: '#26c6da' }  // Biru Tosca Cerah
+    ];
 
-                const stems = [
-      { dx: -14, h: 0.28, rot: -0.45, delay: 0.08, scale: 0.65, type: 'lily', tone: 'coral' },
-      { dx: -6,  h: 0.36, rot: -0.18, delay: 0.07, scale: 0.72, type: 'lily', tone: 'hot' },
-      { dx: 7,   h: 0.35, rot: 0.22,  delay: 0.04, scale: 0.70, type: 'lily', tone: 'magenta' },
-      { dx: 15,  h: 0.27, rot: 0.48,  delay: 0.10, scale: 0.65, type: 'lily', tone: 'coral' },
-      { dx: -10, h: 0.22, rot: -0.32, delay: 0.11, scale: 0.68, type: 'lily', tone: 'magenta' },
-      { dx: 0,   h: 0.26, rot: 0.05,  delay: 0.06, scale: 0.72, type: 'lily', tone: 'hot' },
-      { dx: 10,  h: 0.22, rot: 0.36,  delay: 0.13, scale: 0.66, type: 'lily', tone: 'hot' },
+    const stems = [
+      { dx: -15, h: 0.30, rot: -0.45, delay: 0.08, scale: 0.58, type: 'lily', tone: 'coral' },
+      { dx: -6,  h: 0.38, rot: -0.18, delay: 0.07, scale: 0.65, type: 'lily', tone: 'hot' },
+      { dx: 7,   h: 0.37, rot: 0.22,  delay: 0.04, scale: 0.64, type: 'lily', tone: 'magenta' },
+      { dx: 16,  h: 0.29, rot: 0.48,  delay: 0.10, scale: 0.58, type: 'lily', tone: 'coral' },
+      { dx: -10, h: 0.24, rot: -0.32, delay: 0.11, scale: 0.60, type: 'lily', tone: 'magenta' },
+      { dx: 0,   h: 0.28, rot: 0.05,  delay: 0.06, scale: 0.66, type: 'lily', tone: 'hot' },
+      { dx: 11,  h: 0.24, rot: 0.36,  delay: 0.13, scale: 0.60, type: 'lily', tone: 'hot' },
 
       // 3 Batang Bunga Thumbelina (Merah-Emas)
-      { dx: -9,  h: 0.31, rot: -0.25, delay: 0.07, scale: 0.70, type: 'thumbelina' },
-      { dx: 3,   h: 0.32, rot: 0.12,  delay: 0.05, scale: 0.72, type: 'thumbelina' },
-      { dx: 13,  h: 0.28, rot: 0.34,  delay: 0.09, scale: 0.68, type: 'thumbelina' },
+      { dx: -9,  h: 0.33, rot: -0.25, delay: 0.07, scale: 0.64, type: 'thumbelina' },
+      { dx: 3,   h: 0.34, rot: 0.12,  delay: 0.05, scale: 0.66, type: 'thumbelina' },
+      { dx: 13,  h: 0.30, rot: 0.34,  delay: 0.09, scale: 0.62, type: 'thumbelina' },
 
-      { dx: -18, h: 0.25, delay: 0.12, type: 'gerbera', pal: gColors[0] },
-      { dx: -11, h: 0.33, delay: 0.11, type: 'gerbera', pal: gColors[1] },
-      { dx: 0,   h: 0.34, delay: 0.10, type: 'gerbera', pal: gColors[2] },
-      { dx: 12,  h: 0.32, delay: 0.12, type: 'gerbera', pal: gColors[3] },
-      { dx: 18,  h: 0.24, delay: 0.13, type: 'gerbera', pal: gColors[4] },
-      { dx: -16, h: 0.31, delay: 0.15, type: 'white' },
-      { dx: -8,  h: 0.30, delay: 0.16, type: 'white' },
-      { dx: 8,   h: 0.29, delay: 0.16, type: 'white' },
-      { dx: -13, h: 0.20, delay: 0.17, type: 'white' },
-      { dx: -5,  h: 0.21, delay: 0.18, type: 'white' },
-      { dx: 5,   h: 0.20, delay: 0.18, type: 'white' }
+      { dx: -19, h: 0.27, delay: 0.12, type: 'gerbera', pal: gColors[0] },
+      { dx: -12, h: 0.35, delay: 0.11, type: 'gerbera', pal: gColors[1] },
+      { dx: 0,   h: 0.36, delay: 0.10, type: 'gerbera', pal: gColors[2] },
+      { dx: 13,  h: 0.34, delay: 0.12, type: 'gerbera', pal: gColors[3] },
+      { dx: 19,  h: 0.26, delay: 0.13, type: 'gerbera', pal: gColors[4] },
+      { dx: -17, h: 0.33, delay: 0.15, type: 'white' },
+      { dx: -8,  h: 0.32, delay: 0.16, type: 'white' },
+      { dx: 9,   h: 0.31, delay: 0.16, type: 'white' },
+      { dx: -14, h: 0.22, delay: 0.17, type: 'white' },
+      { dx: -5,  h: 0.23, delay: 0.18, type: 'white' },
+      { dx: 6,   h: 0.22, delay: 0.18, type: 'white' }
     ];
 
     function render() {
@@ -626,14 +626,14 @@ function drawGerbera(hx, hy, bloom, palette) {
         if (stemP > 0.3 && idx % 2 === 0) {
           drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 8, 1.3, stemP, time + idx);
         }
-        if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, st.scale, bloomP, st.tone);
-        else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, st.scale, bloomP);
-        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP * 0.68, st.pal);
-        else drawWhiteCluster(tip.x, tip.y, bloomP * 0.68);
+        if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
+        else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, bloomP, st.scale);
+        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP * 0.62, st.pal);
+        else drawWhiteCluster(tip.x, tip.y, bloomP * 0.62);
       });
 
       drawAsciiRibbon3D(baseX, baseY - rows * 0.04, 0.65, time, grow);
-        
+      
     drawPinkWhiteBackground();
     ctx.font = 'bold 11px monospace';
     ctx.textBaseline = 'top';
