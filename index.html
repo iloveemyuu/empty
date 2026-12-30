@@ -630,7 +630,62 @@
       { main: '#6a1b9a', tip: '#ab47bc' },
       { main: '#00838f', tip: '#26c6da' }
     ];
+    function drawRoseFlower(x, y, rot, bloom, scale, color) {
+  if (bloom <= 0.05) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const s = bloom * (scale || 0.33) * 3.2;
+  ctx.scale(s, s);
 
+  const pal = color === 'blue'
+    ? { outer: '#1e88e5', mid: '#42a5f5', core: '#bbdefb' }
+    : { outer: '#e91e63', mid: '#f48fb1', core: '#fce4ec' };
+
+  const layers = [
+    { r: 16, chars: ['@', '#', '%'], col: pal.outer, count: 10 },
+    { r: 10, chars: ['&', 'O', '*'], col: pal.mid,   count: 7 },
+    { r: 4,  chars: ['@', 'e'],      col: pal.core,  count: 4 }
+  ];
+
+  layers.forEach((ly, li) => {
+    ctx.fillStyle = ly.col;
+    for (let i = 0; i < ly.count; i++) {
+      const a = (i / ly.count) * Math.PI * 2 + li * 0.5;
+      const px = Math.cos(a) * ly.r;
+      const py = Math.sin(a) * ly.r * 0.85;
+      const ch = ly.chars[i % ly.chars.length];
+      ctx.fillText(ch, px - 3, py - 5);
+    }
+  });
+  ctx.restore();
+}
+
+function drawSunflower(x, y, rot, bloom, scale) {
+  if (bloom <= 0.05) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const s = bloom * (scale || 0.35) * 3.2;
+  ctx.scale(s, s);
+
+  ctx.fillStyle = '#fdd835';
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    ctx.fillText('*', Math.cos(a) * 18 - 3, Math.sin(a) * 18 - 5);
+    ctx.fillText('~', Math.cos(a + 0.15) * 14 - 3, Math.sin(a + 0.15) * 14 - 5);
+  }
+
+  ctx.fillStyle = '#4e342e';
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    ctx.fillText('#', Math.cos(a) * 7 - 3, Math.sin(a) * 7 - 5);
+  }
+  ctx.fillStyle = '#ffb300';
+  ctx.fillText('@', -3, -5);
+
+  ctx.restore();
+}
         const stems = [
       // 7 Bunga Lily (dirapatkan dx-nya & dikecilkan scale-nya biar manis)
       { dx: -17, h: 0.44, rot: -0.42, delay: 0.08, scale: 0.29, type: 'lily', tone: 'coral' },
@@ -645,6 +700,16 @@
       { dx: -11, h: 0.48, rot: -0.22, delay: 0.07, scale: 0.33, type: 'thumbelina' },
       { dx: 4,   h: 0.49, rot: 0.10,  delay: 0.05, scale: 0.34, type: 'thumbelina' },
       { dx: 15,  h: 0.45, rot: 0.30,  delay: 0.09, scale: 0.32, type: 'thumbelina' },
+            // Mawar Biru & Pink
+  { dx: -14, h: 0.46, rot: -0.28, delay: 0.08, scale: 0.32, type: 'rose', color: 'blue' },
+  { dx: 11,  h: 0.47, rot: 0.24,  delay: 0.09, scale: 0.33, type: 'rose', color: 'blue' },
+  { dx: -4,  h: 0.51, rot: -0.08, delay: 0.07, scale: 0.34, type: 'rose', color: 'pink' },
+  { dx: 16,  h: 0.42, rot: 0.35,  delay: 0.11, scale: 0.31, type: 'rose', color: 'pink' },
+
+  // Bunga Matahari
+  { dx: -19, h: 0.41, rot: -0.38, delay: 0.10, scale: 0.35, type: 'sunflower' },
+  { dx: 6,   h: 0.53, rot: 0.12,  delay: 0.06, scale: 0.36, type: 'sunflower' },
+  { dx: 19,  h: 0.40, rot: 0.40,  delay: 0.11, scale: 0.34, type: 'sunflower' },
 
       // 5 Bunga Gerbera (posisi lebih kumpul ke tengah)
       { dx: -21, h: 0.39, delay: 0.12, type: 'gerbera', pal: gColors[0] },
@@ -691,6 +756,8 @@
         }
         if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
         else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, bloomP, st.scale);
+        else if (st.type === 'rose') drawRoseFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, bloomP, st.scale, st.color);
+        else if (st.type === 'sunflower') drawSunflower(tip.x, tip.y, st.rot + Math.sin(time * 1.1 + idx) * 0.03, bloomP, st.scale);
         else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP * 0.46, st.pal);
         else drawWhiteCluster(tip.x, tip.y, bloomP * 0.52);
       });
