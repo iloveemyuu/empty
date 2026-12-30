@@ -634,57 +634,55 @@ function drawGerbera(hx, hy, bloom, palette) {
 
         function render() {
     time += 0.025;
-  if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.008;
-    const isOpened = !envEl || envEl.classList.contains('opening') || envEl.style.display === 'none';
-    if (isOpened && grow < 1) grow += 0.005;
+    if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.008;
     grid.fill(0);
 
-            const baseX = cols / 2, baseY = Math.floor(rows * 0.62);
+    const baseX = cols / 2, baseY = Math.floor(rows * 0.62);
 
-            if (grow > 0.15) {
-                const lp = Math.min(1, (grow - 0.15) / 0.55);
-                [-1.2, -0.92, -0.65, -0.35, 0.35, 0.65, 0.92, 1.2].forEach((ang, i) => {
-                    drawLeaf(baseX + (i - 3.5) * 1.5, baseY - rows * 0.15, ang, 20, 3.0, lp, time + i);
-                });
-            }
+    if (grow > 0.15) {
+        const lp = Math.min(1, (grow - 0.15) / 0.55);
+        [-1.2, -0.92, -0.65, -0.35, 0.35, 0.65, 0.92, 1.2].forEach((ang, i) => {
+            drawLeaf(baseX + (i - 3.5) * 1.5, baseY - rows * 0.15, ang, 20, 3.0, lp, time + i);
+        });
+    }
 
-            stems.forEach((st, idx) => {
-                const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
-                const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
-                const startX = baseX + (st.dx * 0.08);
-                const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' || st.type === 'thumbelina' ? 1.4 : 0.85, time);
-                if (stemP > 0.3 && idx % 2 === 0) {
-                    drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 13, 2.6, (stemP - 0.3) / 0.7, time);
-                }
-                if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale, st.tone);
-                else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, bloomP, st.scale);
-                else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP, st.pal);
-                else drawWhiteCluster(tip.x, tip.y, bloomP);
-            });
-
-            drawAsciiRibbon3D(baseX, baseY - rows * 0.05, 1.15, time, grow);
-
-            drawPinkWhiteBackground();
-            ctx.font = `bold ${CHAR_H + 2}px monospace`;
-            ctx.textBaseline = 'top';
-            ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
-            ctx.shadowBlur = 2.5;
-
-            for (let y = 0; y < rows; y++) {
-                for (let x = 0; x < cols; x++) {
-                    const idx = y * cols + x, val = grid[idx];
-                    if (val > 0.05) {
-                        ctx.fillStyle = colorGrid[idx] || '#ad0a47';
-                        ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
-                    }
-                }
-            }
-            ctx.shadowBlur = 0;
-
-            drawHeartsOverlay();
-            requestAnimationFrame(render);
+    stems.forEach((st, idx) => {
+        const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
+        const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
+        const startX = baseX + (st.dx * 0.08);
+        const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' || st.type === 'thumbelina' ? 0.72 : 0.45, time + idx);
+        if (stemP > 0.3 && idx % 2 === 0) {
+            drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 13, 2.0, (stemP - 0.3) * 1.4, time + idx);
         }
-        render();
-    </script>
+        if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, bloomP, st.scale || 1.0, st.tone);
+        else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.05, bloomP, st.scale || 1.0);
+        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP, st.pal);
+        else drawWhiteCluster(tip.x, tip.y, bloomP);
+    });
+
+    drawAsciiRibbon3D(baseX, baseY - rows * 0.05, 1.15, time, grow);
+
+    drawPinkWhiteBackground();
+    ctx.font = 'bold 11px monospace';
+    ctx.textBaseline = 'top';
+    ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
+    ctx.shadowBlur = 2.5;
+
+    for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+            const idx = y * cols + x, val = grid[idx];
+            if (val > 0.05) {
+                ctx.fillStyle = colorGrid[idx] || '#ad0a47';
+                ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
+            }
+        }
+    }
+    ctx.shadowBlur = 0;
+
+    drawHeartsOverlay();
+    requestAnimationFrame(render);
+}
+render();
+</script>
 </body>
 </html>
