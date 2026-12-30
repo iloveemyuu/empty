@@ -1,34 +1,32 @@
 <!doctype html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Blooming Pink Lilies - Happy New Year Kaila</title>
-    <link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-    
-    <style>
-                html, body {
-            margin: 0;
-            height: 100%;
-            background: linear-gradient(180deg, #fff5f8 0%, #ffd6e7 50%, #ffebf2 100%);
-            overflow: hidden;
-        }
-                canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blooming Pink Lilies - Happy New Year Kaila</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #fff5f8 0%, #fffde7 50%, #ffebf2 100%);
+      overflow: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
     .bottom-ui {
       position: fixed;
-      bottom: 12px; /* Merapatkan kotak ke bagian paling bawah */
+      bottom: 12px;
       left: 0;
       right: 0;
       margin: 0 auto;
@@ -40,17 +38,15 @@
       max-width: 290px;
       gap: 6px;
     }
-
     .greeting-top {
-  font-size: 13px !important;
-  letter-spacing: 3px;
-  color:#8f1d4e !important;
-  position: relative;
-  z-index: 9999;
-  display: block !important;
-  opacity: 1 !important;
-}
-
+      font-size: 13px !important;
+      letter-spacing: 3px;
+      color: #8f104e !important;
+      position: relative;
+      z-index: 9999;
+      display: block !important;
+      opacity: 1 !important;
+    }
     .greeting-name {
       font-family: 'Cormorant Garamond', serif !important;
       font-style: italic !important;
@@ -58,560 +54,615 @@
       font-size: 28px !important;
       line-height: 1.1 !important;
       margin: 2px 0 4px 0 !important;
-      color: #6b1538 !important;
+      color: #801538 !important;
       text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;
     }
     .greeting-card {
       padding: 12px 14px !important;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.72); 
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 102, 173, 0.25);
       border-radius: 16px;
       text-align: center;
     }
-
     .greeting-msg {
-      margin-top: 6px;
+      margin-top: 4px;
       font-size: 11px;
       line-height: 1.35;
       color: #5c1230;
       font-weight: 400;
     }
+    .play-btn {
+      background: rgba(255, 102, 173, 0.16);
+      color: #801538;
+      border: 1px solid rgba(255, 102, 173, 0.45);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .play-btn {
-            background: rgba(255, 102, 173, 0.16);
-            color: #6b1538
-            border: 1px solid rgba(255, 102, 173, 0.45);
-            padding: 6px 15px;
-            border-radius: 999px;
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 11px;
-            letter-spacing: 1px;
-            cursor: pointer;
-            backdrop-filter: blur(6px);
-        }
-
-        .player-wrap {
-            width: 260px;
-            height: 76px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 102, 173, 0.4);
-        }
-
-            .player-wrap.hide {
-                display: none;
-            }
-        #envelope-overlay {
-  position: fixed; inset: 0;
-  background: radial-gradient(circle at center, #1e0b16 0%, #050204 100%);
-  z-index: 99999; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; cursor: pointer;
-  perspective: 1000px; transition: opacity 0.8s ease, visibility 0.8s ease;
-            .env-wrapper {
-  position: relative;
-  width: 260px;
-  height: 170px;
-  animation: floatEnv 3s ease-in-out infinite;
-  pointer-events: none;
-}
-
-}
-#envelope-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.env-back {
-  position: absolute; inset: 0; background: #c93b76; border-radius: 8px;
-  box-shadow: 0 20px 45px rgba(0,0,0,0.7), 0 0 30px rgba(255,102,173,0.35);
-}
-.env-letter {
-  position: absolute; left: 14px; right: 14px; bottom: 10px; height: 145px;
-  background: linear-gradient(to bottom, #fff9fc, #ffe6f2); border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.15); z-index: 2; display: flex;
-  flex-direction: column; align-items: center; padding-top: 18px;
-  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.env-letter span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 17px; color: #b82964; }
-.env-letter::after {
-  content: ""; width: 65%; height: 2px; background: rgba(217,56,126,0.25); margin-top: 8px;
-  box-shadow: 0 8px 0 rgba(217,56,126,0.2), 0 16px 0 rgba(217,56,126,0.15);
-}
-.env-pocket { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: 8px; }
-.env-pocket::before {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(135deg, #f466a2 50%, #e04888 50%);
-  clip-path: polygon(0 0, 50% 52%, 0 100%);
-}
-.env-pocket::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(225deg, #f466a2 50%, #e04888 50%);
-  clip-path: polygon(100% 0, 50% 52%, 100% 100%);
-}
-.env-bottom {
-  position: absolute; inset: 0; z-index: 4;
-  background: linear-gradient(to top, #ff85b8, #f25596);
-  clip-path: polygon(0 100%, 50% 46%, 100% 100%); border-radius: 0 0 8px 8px;
-}
-.env-flap {
-  position: absolute; inset: 0; z-index: 5;
-  background: linear-gradient(to bottom, #ff9ec7, #f5629f);
-  clip-path: polygon(0 0, 100% 0, 50% 56%); border-radius: 8px 8px 0 0;
-  transform-origin: top; transition: transform 0.55s ease, z-index 0.2s ease 0.25s;
-}
-.wax-seal {
-  position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); z-index: 6;
-  width: 44px; height: 44px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffccd5, #d9387e 70%, #8f1649 100%);
-  border: 2px solid rgba(255,225,238,0.6); box-shadow: 0 4px 10px rgba(0,0,0,0.45);
-  display: flex; align-items: center; justify-content: center; color: #fff0f6; font-size: 16px;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-#envelope-overlay.opening .env-flap { transform: rotateX(180deg); z-index: 1; }
-#envelope-overlay.opening .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
-#envelope-overlay.opening .env-letter { transform: translateY(-55px); }
-.envelope-hint {
-  margin-top: 26px; font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: 17px; color: #ffd1e6; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,102,173,0.7);
-}
-@keyframes floatEnv { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    </style>
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1e0816 0%, #050204 100%);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .env-wrapper {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      animation: floatEnv 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    #envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: #c93876;
+      border-radius: 8px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 102, 173, 0.35);
+    }
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 145px;
+      background: linear-gradient(to bottom, #fff9fc, #ffebf2);
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .env-letter span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 17px;
+      color: #801538;
+    }
+    .env-letter::after {
+      content: '';
+      width: 65%;
+      height: 2px;
+      background: rgba(217, 56, 128, 0.25);
+      margin-top: 8px;
+      box-shadow: 0 8px 0 rgba(217, 56, 128, 0.2), 0 16px 0 rgba(217, 56, 128, 0.15);
+    }
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .env-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f466a2 50%, #d94888 50%);
+      clip-path: polygon(0 0, 50% 52%, 0 100%);
+    }
+    .env-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #f466a2 50%, #d94888 50%);
+      clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+    }
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(to top, #ff85b8, #f25596);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 8px 8px;
+    }
+    .env-flap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(to bottom, #ff9ec7, #f5629f);
+      clip-path: polygon(0 0, 100% 0, 50% 56%);
+      transform-origin: top;
+      transition: transform 0.55s ease, z-index 0.2s ease 0.25s;
+    }
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffccd5, #d9387e 70%, #8f1649 100%);
+      border: 2px solid rgba(255, 225, 238, 0.6);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff0f6;
+      font-size: 16px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #envelope-overlay.opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    #envelope-overlay.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    #envelope-overlay.opening .env-letter {
+      transform: translateY(-55px);
+    }
+    .envelope-hint {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #ffd1e8;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 102, 173, 0.7);
+    }
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
 </head>
 <body>
-<div id="envelope-overlay" onclick="bukaAmplop()">
-  <div class="env-wrapper">
-    <div class="env-back"></div>
-    <div class="env-letter"><span>For Kaila</span></div>
-    <div class="env-pocket"></div>
-    <div class="env-bottom"></div>
-    <div class="env-flap"></div>
-    <div class="wax-seal">❤</div>
-  </div>
-  <div class="envelope-hint">Tap to open...</div>
-</div>
-    <script>
-  function bukaAmplop() {
-    var env = document.getElementById('envelope-overlay');
-    var musik = document.getElementById('bgMusic');
-    var btn = document.getElementById('btnMusic');
-    if (!env || env.classList.contains('opening')) return;
-    if (musik && musik.paused) {
-      musik.play().then(function() {
-        if (btn) btn.textContent = '⏸ Pause - Kamulah Mauku';
-      }).catch(function() {});
-    }
-    env.classList.add('opening');
-    setTimeout(function() {
-      env.style.display = 'none';
-    }, 900);
-  }
-</script>
-
-<canvas id="c"></canvas>
-         <div class="bottom-ui">
-        <div class="greeting-card">
-            <p class="greeting-top">Happy New Year</p>
-            <p class="greeting-name">Kaila</p>
-            <p class="greeting-msg">
-                I hope this year brings you more happiness than the last. I'm sorry for what I did to you, and I'm sorry if I ever hurt you or made you sad. Thanks for coming into my life last year, you're the best gift I could have asked for. I appreciate all the love, joy, and everything else you gave me. Thank you for being the most genuine person I've ever met.
-            </p>
-        </div>
-        <button class="play-btn" id="btnMusic">♪ Play Kamulah Mauku</button>
-        <audio id="bgMusic" src="lagu.mp3" loop></audio>
+  <div id="envelope-overlay" onclick="bukaAmplop()">
+    <div class="env-wrapper">
+      <div class="env-back"></div>
+      <div class="env-letter"><span>for Kaila</span></div>
+      <div class="env-pocket"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap"></div>
+      <div class="wax-seal">♥</div>
     </div>
+    <div class="envelope-hint">Tap to open...</div>
+  </div>
+
+  <canvas id="c"></canvas>
+
+  <div class="bottom-ui">
+    <div class="greeting-card">
+      <p class="greeting-top">Happy New Year</p>
+      <p class="greeting-name">Kaila</p>
+      <p class="greeting-msg">
+        I hope this year brings you more happiness than the last. I'm sorry for what I did to you, and I'm sorry if I ever hurt you or made you sad. Thanks for coming into my life last year, you're the best gift I could have asked for. I appreciate all the love, joy, and everything else you gave me. Thank you for being the most genuine person I've ever met.
+      </p>
+    </div>
+    <button class="play-btn" id="btnMusic">▶ Play Kamulah Mauku</button>
+    <audio id="bgMusic" src="lagu.mp3" loop></audio>
+  </div>
   <script>
-  const canvas = document.getElementById('c');
-  const ctx = canvas.getContext('2d');
-  const bgMusic = document.getElementById('bgMusic');
-  const btnMusic = document.getElementById('btnMusic');
+    let amplopTerbuka = false;
 
-  btnMusic.onclick = (e) => {
-    e.stopPropagation();
-    if (bgMusic.paused) {
-      bgMusic.play();
-      btnMusic.textContent = '⏸ Pause - Kamulah Mauku';
-    } else {
-      bgMusic.pause();
-      btnMusic.textContent = '▶ Play Kamulah Mauku';
+    function bukaAmplop() {
+      var env = document.getElementById('envelope-overlay');
+      var musik = document.getElementById('bgMusic');
+      var btn = document.getElementById('btnMusic');
+      if (!env || env.classList.contains('opening')) return;
+      if (musik && musik.paused) {
+        musik.play().then(function() {
+          if (btn) btn.textContent = '⏸ Pause - Kamulah Mauku';
+        }).catch(function() {});
+      }
+      env.classList.add('opening');
+      setTimeout(function() {
+        env.style.display = 'none';
+        amplopTerbuka = true;
+      }, 900);
     }
-  };
 
-  const CHAR_W = 5; CHAR_H = 8; CHARS = " .:-=+*#%@";
-  let cols, rows, grid, colorGrid;
-  let time = 0, grow = 0, sparkles = [], hearts = [];
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const bgMusic = document.getElementById('bgMusic');
+    const btnMusic = document.getElementById('btnMusic');
 
-  function initSparkles() {
-    const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
-    sparkles = Array.from({ length: 75 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      size: 1.4 + Math.random() * 2.5,
-      phase: Math.random() * Math.PI * 2,
-      speed: 1.5 + Math.random() * 2.5,
-      driftY: -0.15 - Math.random() * 0.25,
-      isStar: Math.random() > 0.4,
-      color: palette[Math.floor(Math.random() * palette.length)]
-    }));
-  }
+    btnMusic.onclick = (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        bgMusic.play();
+        btnMusic.textContent = '⏸ Pause - Kamulah Mauku';
+      } else {
+        bgMusic.pause();
+        btnMusic.textContent = '▶ Play Kamulah Mauku';
+      }
+    };
 
-  function spawnHearts(x, y, count = 45) {
-    const palette = ['#ff5ca3', '#ff85c0', '#e02472', '#ffb3d9', '#ff4da6'];
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 1 + Math.random() * 4;
-      hearts.push({
-        x, y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 1.5,
-        size: 8 + Math.random() * 8,
-        alpha: 1,
-        wobble: Math.random() * Math.PI * 2,
+    const CHAR_W = 5, CHAR_H = 8, CHARS = ' .:-=+*#%@';
+    let cols, rows, grid, colorGrid;
+    let time = 0, grow = 0, sparkles = [], hearts = [];
+
+    function initSparkles() {
+      const palette = ['#ff5ca3', '#ffb5c0', '#e02472', '#ffb3d9', '#ff4da6'];
+      sparkles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: 1.4 + Math.random() * 2.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.5 + Math.random() * 2.5,
+        drifty: -0.15 - Math.random() * 0.25,
+        isStar: Math.random() > 0.4,
         color: palette[Math.floor(Math.random() * palette.length)]
+      }));
+    }
+
+    function spawnHearts(x, y, count = 45) {
+      const palette = ['#ff5ca3', '#ffb5c0', '#e02472', '#ffb3d9', '#ff4da6'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1 + Math.random() * 4;
+        hearts.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 8 + Math.random() * 8,
+          alpha: 1,
+          wobble: Math.random() * Math.PI * 2,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.floor(canvas.width / CHAR_W);
+      rows = Math.floor(canvas.height / CHAR_H);
+      grid = new Float32Array(cols * rows);
+      colorGrid = new Array(cols * rows);
+      initSparkles();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawPinkWhiteBackground() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#fffffa');
+      grad.addColorStop(0.5, '#fffde8');
+      grad.addColorStop(1, '#ffedf4');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      sparkles.forEach((sp) => {
+        sp.y += sp.drifty;
+        if (sp.y < -10) { sp.y = canvas.height + 10; sp.x = Math.random() * canvas.width; }
+        const blink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(time * sp.speed + sp.phase), 2);
+        ctx.save();
+        ctx.globalAlpha = blink * 0.75;
+        ctx.fillStyle = sp.color;
+        ctx.shadowColor = '#ffffff';
+        ctx.shadowBlur = 5;
+        if (sp.isStar) {
+          const r = sp.size * (1.8 + blink * 1.4);
+          ctx.beginPath();
+          ctx.moveTo(sp.x, sp.y - r);
+          ctx.quadraticCurveTo(sp.x, sp.y, sp.x + r, sp.y);
+          ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y + r);
+          ctx.quadraticCurveTo(sp.x, sp.y, sp.x - r, sp.y);
+          ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y - r);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       });
     }
-  }
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    cols = Math.floor(canvas.width / CHAR_W);
-    rows = Math.floor(canvas.height / CHAR_H);
-    grid = new Float32Array(cols * rows);
-    colorGrid = new Array(cols * rows);
-    initSparkles();
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function drawPinkWhiteBackground() {
-    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    grad.addColorStop(0, '#fff7fa');
-    grad.addColorStop(0.5, '#ffd9e8');
-    grad.addColorStop(1, '#ffedf4');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    sparkles.forEach((sp) => {
-      sp.y += sp.driftY;
-      if (sp.y < -10) { sp.y = canvas.height + 10; sp.x = Math.random() * canvas.width; }
-      const blink = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(time * sp.speed + sp.phase), 2);
-      ctx.save();
-      ctx.globalAlpha = blink * 0.75;
-      ctx.fillStyle = sp.color;
-      ctx.shadowColor = '#ffffff';
-      ctx.shadowBlur = 8;
-      if (sp.isStar) {
-        const r = sp.size * (1.8 + blink * 1.4);
-        ctx.beginPath();
-        ctx.moveTo(sp.x, sp.y - r);
-        ctx.quadraticCurveTo(sp.x, sp.y, sp.x + r, sp.y);
-        ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y + r);
-        ctx.quadraticCurveTo(sp.x, sp.y, sp.x - r, sp.y);
-        ctx.quadraticCurveTo(sp.x, sp.y, sp.x, sp.y - r);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size * 0.85, 0, Math.PI * 2);
-        ctx.fill();
+    function drawHeartsOverlay() {
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.x += h.vx + Math.sin(time * 3 + h.wobble) * 0.6;
+        h.y += h.vy;
+        h.vy += 0.08;
+        h.alpha -= 0.007;
+        if (h.alpha <= 0) {
+          hearts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = h.alpha;
+        ctx.fillStyle = h.color;
+        ctx.font = h.size + 'px serif';
+        ctx.fillText('♥', h.x, h.y);
+        ctx.restore();
       }
-      ctx.restore();
-    });
-  }
-        function drawHeartsOverlay() {
-            for (let i = hearts.length - 1; i >= 0; i--) {
-                const h = hearts[i];
-                h.x += h.vx + Math.sin(time * 3 + h.wobble) * 0.6;
-                h.y += h.vy;
-                h.vy += 0.08;
-                h.alpha -= 0.007;
+    }
 
-                if (h.alpha <= 0) {
-                    hearts.splice(i, 1);
-                    continue;
-                }
-                ctx.save();
-                ctx.globalAlpha = h.alpha;
-                ctx.fillStyle = h.color;
-                ctx.font = `${h.size}px serif`;
-                ctx.fillText('♥', h.x, h.y);
-                ctx.restore();
-            }
+    function plot(x, y, lum, color) {
+      const ix = Math.round(x), iy = Math.round(y);
+      if (ix < 0 || ix >= cols || iy < 0 || iy >= rows) return;
+      const idx = iy * cols + ix;
+      if (lum > grid[idx]) {
+        grid[idx] = lum;
+        colorGrid[idx] = color;
+      }
+    }
+
+    function drawAsciiRibbon3D(cx, cy, scale, t, prog) {
+      if (prog <= 0.1) return;
+      const ease = Math.min(1, (prog - 0.1) / 0.5);
+      const s = scale * (0.4 + 0.6 * ease);
+      const sway = Math.sin(t * 1.8) * 0.8;
+      const palette = ['#388414', '#5c8a23', '#008f32', '#6a1c46', '#cc3360'];
+
+      function plotRibbon(rx, ry, lum) {
+        const pidx = Math.max(0, Math.min(palette.length - 1, Math.floor(lum * palette.length)));
+        plot(rx, ry, lum, palette[pidx]);
+      }
+
+      for (let side of [-1, 1]) {
+        for (let u = 0; u <= 1; u += 0.02) {
+          const len = 14 * s;
+          const wave = Math.sin(u * 4.5 + t * 2) * (0.4 + u * 0.9) * s;
+          const ex = cx + side * (u * 7.5 * s) + wave;
+          const ey = cy + u * len;
+          const halfW = (1.1 + u * 1.6) * s;
+
+          for (let w = -halfW; w <= halfW; w += 0.35) {
+            const normW = Math.abs(w) / halfW;
+            if (u > 0.82 && normW < (u - 0.82) * 5.5) continue;
+            const shadow = Math.min(1, 0.35 + u * 1.5);
+            const fold = 0.72 + 0.28 * Math.cos(u * 8 - w * 0.8);
+            const lum = Math.max(0.25, Math.min(0.96, shadow * fold));
+            plotRibbon(ex + w, ey, lum);
+          }
         }
+      }
 
-        function plot(x, y, lum, color) {
-            const ix = Math.round(x), iy = Math.round(y);
-            if (ix < 0 || ix >= cols || iy < 0 || iy >= rows) return;
-            const idx = iy * cols + ix;
-            if (lum > grid[idx]) { grid[idx] = lum; colorGrid[idx] = color; }
+      for (let side of [-1, 1]) {
+        for (let a = 0; a <= Math.PI; a += 0.04) {
+          const loopX = Math.sin(a) * 10.5 * s;
+          const loopY = -Math.sin(a * 2) * 1.4 * s - 1.5 * s;
+          const bandH = (1.8 + Math.sin(a) * 1.5) * s;
+          for (let h = -bandH; h <= bandH; h += 0.35) {
+            plotRibbon(cx + side * loopX + sway * 0.4, cy + loopY + h, 0.28 + 0.2 * Math.sin(a));
+          }
         }
-
-        function drawAsciiRibbon3D(cx, cy, scale, t, prog) {
-            if (prog <= 0.1) return;
-            const ease = Math.min(1, (prog - 0.1) / 0.5);
-            const s = scale * (0.4 + 0.6 * ease);
-            const sway = Math.sin(t * 1.8) * 0.8;
-            const palette = ['#380414', '#5c0a23', '#800f32', '#a61c46', '#cc3360'];
-
-            function plotRibbon(rx, ry, lum) {
-                const pIdx = Math.max(0, Math.min(palette.length - 1, Math.floor(lum * palette.length)));
-                plot(rx, ry, lum, palette[pIdx]);
-            }
-
-            for (let side of [-1, 1]) {
-                for (let u = 0; u <= 1; u += 0.02) {
-                    const len = 14 * s;
-                    const wave = Math.sin(u * 4.5 + t * 2) * (0.4 + u * 0.9) * s;
-                    const ex = cx + side * (u * 7.5 * s) + wave;
-                    const ey = cy + u * len;
-                    const halfW = (1.1 + u * 1.6) * s;
-
-                    for (let w = -halfW; w <= halfW; w += 0.35) {
-                        const normW = Math.abs(w) / halfW;
-                        if (u > 0.82 && normW < (u - 0.82) * 5.5) continue;
-                        const shadow = Math.min(1, 0.35 + u * 1.5);
-                        const fold = 0.72 + 0.28 * Math.cos(u * 8 - w * 0.8);
-                        const lum = Math.max(0.25, Math.min(0.96, shadow * fold));
-                        plotRibbon(ex + w, ey, lum);
-                    }
-                }
-            }
-
-            for (let side of [-1, 1]) {
-                for (let a = 0; a <= Math.PI; a += 0.04) {
-                    const loopX = Math.sin(a) * 10.5 * s;
-                    const loopY = -Math.sin(a * 2) * 1.4 * s - 1.5 * s;
-                    const bandH = (1.0 + Math.sin(a) * 1.5) * s;
-                    for (let h = -bandH; h <= bandH; h += 0.35) {
-                        plotRibbon(cx + side * loopX + sway * 0.4, cy + loopY + h, 0.28 + 0.2 * Math.sin(a));
-                    }
-                }
-
-                for (let a = 0; a <= Math.PI; a += 0.03) {
-                    const loopX = Math.sin(a) * 11.8 * s;
-                    const loopY = Math.sin(a * 2) * 1.6 * s + 0.4 * s;
-                    const bandH = (1.2 + Math.sin(a) * 1.9) * s;
-                    for (let h = -bandH; h <= bandH; h += 0.32) {
-                        const cylinder = 1 - Math.pow(h / (bandH + 0.1), 2) * 0.42;
-                        const knotShadow = Math.min(1, Math.sin(a) * 1.3 + 0.25);
-                        const lum = Math.max(0.35, Math.min(0.98, cylinder * knotShadow));
-                        plotRibbon(cx + side * loopX + sway * 0.7, cy + loopY + h, lum);
-                    }
-                }
-            }
-
-            const knotW = 2.6 * s, knotH = 2.1 * s;
-            for (let dy = -knotH; dy <= knotH; dy += 0.3) {
-                for (let dx = -knotW; dx <= knotW; dx += 0.3) {
-                    const nx = Math.abs(dx) / knotW, ny = Math.abs(dy) / knotH;
-                    const dist = Math.pow(Math.pow(nx, 2.5) + Math.pow(ny, 2.5), 1 / 2.5);
-                    if (dist <= 1) {
-                        const wrinkle = 0.85 + 0.15 * Math.sin(dy * 3.5);
-                        const dome = 1 - dist * 0.45;
-                        const lum = Math.max(0.45, Math.min(0.99, dome * wrinkle));
-                        plotRibbon(cx + dx + sway * 0.5, cy + dy, lum);
-                    }
-                }
-            }
+        for (let a = 0; a <= Math.PI; a += 0.03) {
+          const loopX = Math.sin(a) * 11.8 * s;
+          const loopY = Math.sin(a * 2) * 1.6 * s + 0.4 * s;
+          const bandH = (1.2 + Math.sin(a) * 1.9) * s;
+          for (let h = -bandH; h <= bandH; h += 0.32) {
+            const cylinder = 1 - Math.pow(h / (bandH + 0.1), 2) * 0.42;
+            const knotShadow = Math.min(1, Math.sin(a) * 1.3 + 0.25);
+            const lum = Math.max(0.35, Math.min(0.98, cylinder * knotShadow));
+            plotRibbon(cx + side * loopX + sway * 0.7, cy + loopY + h, lum);
+          }
         }
-        function drawStem(x0, y0, x1, y1, prog, thick, t) {
-    const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
-    for (let i = 0; i <= maxS; i++) {
+      }
+
+      const knotW = 2.8 * s, knotH = 2.1 * s;
+      for (let dy = -knotH; dy <= knotH; dy += 0.3) {
+        for (let dx = -knotW; dx <= knotW; dx += 0.3) {
+          const nx = Math.abs(dx) / knotW, ny = Math.abs(dy) / knotH;
+          const dist = Math.pow(Math.pow(nx, 2.5) + Math.pow(ny, 2.5), 1 / 2.5);
+          if (dist <= 1) {
+            const wrinkle = 0.85 + 0.15 * Math.sin(dy * 3.5);
+            const dome = 1 - dist * 0.45;
+            const lum = Math.max(0.45, Math.min(0.99, dome * wrinkle));
+            plotRibbon(cx + dx + sway * 0.5, cy + dy, lum);
+          }
+        }
+      }
+    }
+
+    function drawStem(x0, y0, x1, y1, prog, thick, t) {
+      const steps = 110, maxS = Math.floor(steps * Math.min(1, prog));
+      for (let i = 0; i <= maxS; i++) {
         const u = i / steps;
         const sway = Math.sin(t * 1.3 + u * 2.0) * (u * u * 1.8);
         const cx = x0 + (x1 - x0) * u + sway, cy = y0 + (y1 - y0) * u;
         const wNow = thick * (1.25 - u * 0.45);
         for (let dx = -wNow; dx <= wNow; dx += 0.5) {
-            const lum = (1 - (Math.abs(dx) / (wNow + 0.5)) * 0.35) * (0.45 + 0.52 * u);
-            const r = Math.floor(22 + u * 35);
-            const g = Math.floor(95 + u * 85);
-            const b = Math.floor(20 + u * 30);
-            plot(cx + dx, cy, lum, 'rgb(' + r + ',' + g + ',' + b + ')');
+          const lum = (1 - (Math.abs(dx) / (wNow + 0.5)) * 0.35) * (0.45 + 0.52 * u);
+          const r = Math.floor(22 + u * 35);
+          const g = Math.floor(95 + u * 85);
+          const b = Math.floor(20 + u * 30);
+          plot(cx + dx, cy, lum, 'rgb(' + r + ',' + g + ',' + b + ')');
         }
-    }
-    const endU = Math.min(1, prog);
-    return {
+      }
+      const endU = Math.min(1, prog);
+      return {
         x: x0 + (x1 - x0) * endU + Math.sin(t * 1.3 + endU * 2.0) * (endU * endU * 1.8),
         y: y0 + (y1 - y0) * endU
-    };
-}
+      };
+    }
 
-        function drawLeaf(bx, by, angle, len, widthScale, prog, t) {
-            if (prog <= 0) return;
-            const steps = 42, maxS = Math.floor(steps * Math.min(1, prog));
-            for (let i = 0; i <= maxS; i++) {
-                const u = i / steps;
-                const bend = angle + u * 0.38 * Math.sign(angle) + Math.sin(t * 1.6 + u * 2.8) * 0.05;
-                const lx = bx + Math.sin(bend) * (len * u), ly = by - Math.cos(bend) * (len * u);
-                const wMax = Math.sin(u * Math.PI) * widthScale;
-                for (let w = -wMax; w <= wMax; w += 0.4) {
-                    plot(lx + w, ly, 0.8 - Math.abs(w) * 0.1, Math.abs(w) < 0.4 ? '#3fa339' : '#1e631e');
-                }
-            }
+    function drawLeaf(bx, by, angle, len, widthScale, prog, t) {
+      if (prog <= 0) return;
+      const steps = 42, maxS = Math.floor(steps * Math.min(1, prog));
+      for (let i = 0; i <= maxS; i++) {
+        const u = i / steps;
+        const bend = angle + u * 0.38 * Math.sign(angle) + Math.sin(t * 1.6 + u * 2.8) * 0.05;
+        const lx = bx + Math.sin(bend) * (len * u), ly = by - Math.cos(bend) * (len * u);
+        const wMax = Math.sin(u * Math.PI) * widthScale;
+        for (let w = -wMax; w <= wMax; w += 0.4) {
+          plot(lx + w, ly, 0.8 - Math.abs(w) * 0.1, Math.abs(w) < 0.4 ? '#3fa339' : '#1e631e');
         }
+      }
+    }
+    function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
+      if (bloom <= 0.05) return;
+      const openEase = 1 - Math.pow(1 - bloom, 3);
 
-        function drawBloomingLily(hx, hy, rot, bloom, scale, tone) {
-            if (bloom <= 0.05) return;
-            const openEase = 1 - Math.pow(1 - bloom, 3);
+      for (let p = 0; p < 6; p++) {
+        const isInner = p % 2 === 1;
+        const targetAngle = rot + (p * Math.PI / 3);
+        const currentAngle = rot + (targetAngle - rot) * (0.25 + 0.75 * openEase);
+        const pLen = ((isInner ? 12.6 : 13.8) * scale) * (0.3 + 0.7 * openEase);
 
-            for (let p = 0; p < 6; p++) {
-                const isInner = p % 2 === 1;
-                const targetAngle = rot + (p * Math.PI / 3);
-                const currentAngle = rot + (targetAngle - rot) * (0.25 + 0.75 * openEase);
-                const pLen = ((isInner ? 12.0 : 13.8) * scale) * (0.3 + 0.7 * openEase);
+        for (let s = 0; s <= 30; s++) {
+          const u = s / 30;
+          const curl = currentAngle + Math.sin(u * Math.PI * 0.9) * 0.28 * openEase * (isInner ? -1 : 1);
+          const px = hx + Math.sin(curl) * pLen * u;
+          const py = hy - Math.cos(curl) * pLen * u * 0.88;
+          const pW = Math.pow(Math.sin(u * Math.PI), 0.8) * (isInner ? 3.5 : 4.1) * scale * openEase;
 
-                for (let s = 0; s <= 30; s++) {
-                    const u = s / 30;
-                    const curl = currentAngle + Math.sin(u * Math.PI * 0.9) * 0.28 * openEase * (isInner ? -1 : 1);
-                    const px = hx + Math.sin(curl) * pLen * u;
-                    const py = hy - Math.cos(curl) * pLen * u * 0.86;
-                    const pw = Math.pow(Math.sin(u * Math.PI), 0.8) * (isInner ? 3.5 : 4.1) * scale * openEase;
-
-                    for (let w = -pw; w <= pw; w += 0.38) {
-                        const dMid = Math.abs(w) / (pw || 1);
-                        const isSpot = u > 0.14 && u < 0.5 && dMid < 0.55 && ((s + Math.round(w * 2.5)) % 4 === 0);
-                        let r = 210, g, b;
-                        if (tone === 'hot') {
-                            r = 215;
-                            g = Math.floor(12 + u * 45 + dMid * 25);
-                            b = Math.floor(85 + u * 45 + dMid * 20);
-                        } else if (tone === 'coral') {
-                            r = 220;
-                            g = Math.floor(32 + u * 50 + dMid * 25);
-                            b = Math.floor(92 + u * 40 + dMid * 18);
-                        } else {
-                            r = 185;
-                            g = Math.floor(16 + u * 55 + dMid * 28);
-                            b = Math.floor(115 + u * 45 + dMid * 18);
-                        }
-                        let lum = (isInner ? 0.88 : 0.82) + 0.18 * u - dMid * 0.1;
-                        if (dMid > 0.80) { r = 135; g = 12; b = 58; lum = 0.98; }
-                        if (isSpot) { r = 80; g = 5; b = 34; lum = 0.96; }
-                        plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, `rgb(${r},${g},${b})`);
-                    }
-                }
+          for (let w = -pW; w <= pW; w += 0.38) {
+            const dMid = Math.abs(w) / (pW || 1);
+            const isSpot = u > 0.14 && u < 0.5 && dMid < 0.55 && ((s + Math.round(w * 2.5)) % 4 === 0);
+            let r = 210, g, b;
+            if (tone === 'hot') {
+              r = 235;
+              g = Math.floor(12 + u * 45 + dMid * 25);
+              b = Math.floor(85 + u * 45 + dMid * 20);
+            } else if (tone === 'coral') {
+              r = 220;
+              g = Math.floor(32 + u * 50 + dMid * 25);
+              b = Math.floor(92 + u * 40 + dMid * 18);
+            } else {
+              r = 185;
+              g = Math.floor(16 + u * 55 + dMid * 28);
+              b = Math.floor(115 + u * 45 + dMid * 18);
             }
-
-            if (openEase > 0.45) {
-                plot(hx, hy, 0.99, '#4a041d');
-                for (let st = 0; st < 5; st++) {
-                    const sa = rot + (st * Math.PI * 2) / 5 + 0.3;
-                    const sl = 4.6 * scale * openEase;
-                    plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.98, '#b86b00');
-                }
-            }
+            let lum = (isInner ? 0.88 : 0.82) + 0.18 * u - dMid * 0.1;
+            if (dMid > 0.86) { r = 135; g = 12; b = 58; lum = 0.98; }
+            if (isSpot) { r = 80; g = 5; b = 34; lum = 0.96; }
+            plot(px + w * Math.cos(curl), py + w * Math.sin(curl), lum, 'rgb(' + r + ',' + g + ',' + b + ')');
+          }
         }
+      }
 
-        function drawThumbelinaFlower(hx, hy, rot, bloom, scale) {
-            if (bloom <= 0.1) return;
-            const openEase = 1 - Math.pow(1 - bloom, 3);
-            const hLen = 10.5 * scale * (0.4 + 0.6 * openEase);
-            const wMax = 5.4 * scale * openEase;
-
-            for (let s = 0; s <= 24; s++) {
-                const u = s / 24;
-                const cupW = Math.sin(u * Math.PI * 0.82) * wMax;
-                for (let w = -cupW; w <= cupW; w += 0.35) {
-                    const normW = Math.abs(w) / (cupW + 0.1);
-                    const rx = w * Math.cos(rot) + (-u * hLen) * Math.sin(rot);
-                    const ry = w * Math.sin(rot) - (u * hLen) * Math.cos(rot);
-
-                    let col = '#b80d29';
-                    if (u > 0.72) col = '#e62e3d';
-                    if (u > 0.88 || normW > 0.85) col = '#ffaa00';
-                    if (Math.abs(normW - 0.45) < 0.08 && u > 0.25) col = '#7a0618';
-
-                    plot(hx + rx, hy + ry, 0.85 + u * 0.14, col);
-                }
-            }
-
-            if (openEase > 0.5) {
-                const tipX = hx - Math.sin(rot) * (hLen * 0.75);
-                const tipY = hy - Math.cos(rot) * (hLen * 0.75);
-                plot(tipX, tipY, 0.99, '#ffd000');
-                plot(tipX - 0.8, tipY - 0.6, 0.97, '#fff275');
-                plot(tipX + 0.8, tipY - 0.6, 0.97, '#fff275');
-            }
+      if (openEase > 0.45) {
+        plot(hx, hy, 0.99, '#4a041d');
+        for (let st = 0; st < 5; st++) {
+          const sa = rot + (st * Math.PI * 2) / 5 + 0.3;
+          const sl = 4.6 * scale * openEase;
+          plot(hx + Math.sin(sa) * sl, hy - Math.cos(sa) * sl * 0.86, 0.98, '#8b6b00');
         }
-function drawGerbera(hx, hy, bloom, palette) {
-            if (bloom <= 0.15) return;
-            const openEase = 1 - Math.pow(1 - bloom, 3);
-            const petals = 18, rad = 6.6 * openEase;
-            for (let i = 0; i < petals; i++) {
-                const ang = (i / petals) * Math.PI * 2 + Math.sin(time + i) * 0.03;
-                for (let s = 2; s <= 10; s++) {
-                    const u = s / 10;
-                    const px = hx + Math.cos(ang) * rad * u, py = hy + Math.sin(ang) * rad * u * 0.84;
-                    plot(px, py, 0.85 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
-                    plot(px + 0.4, py, 0.82 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
-                }
-            }
-            for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
-                for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
-                    const d = Math.hypot(dx, dy);
-                    if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.99, d < 0.9 ? '#2e0a04' : '#ffcc00');
-                }
-            }
-        }
+      }
+    }
 
-                function drawWhiteCluster(hx, hy, bloom) {
-            if (bloom <= 0.15) return;
-            const dots = [[0, 0], [-2.5, -1.5], [2.5, -1.3], [-2.7, 1.3], [2.7, 1.5], [0, -2.7]];
-            dots.forEach(([dx, dy], i) => {
-                plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#cc7a00' : '#e67e00');
-            });
-        }
+    function drawThumbelinaFlower(hx, hy, rot, bloom, scale) {
+      if (bloom <= 0.1) return;
+      const openEase = 1 - Math.pow(1 - bloom, 3);
+      const hLen = 10.5 * scale * (0.4 + 0.6 * openEase);
+      const wMax = 5.4 * scale * openEase;
 
-    // Palet Gerbera Warna-Warni (Tanpa Pink)
+      for (let s = 0; s <= 24; s++) {
+        const u = s / 24;
+        const cupW = Math.sin(u * Math.PI * 0.82) * wMax;
+        for (let w = -cupW; w <= cupW; w += 0.35) {
+          const normW = Math.abs(w) / (cupW + 0.1);
+          const rx = w * Math.cos(rot) - (-u * hLen) * Math.sin(rot);
+          const ry = w * Math.sin(rot) + (-u * hLen) * Math.cos(rot);
+
+          let col = '#b80d25';
+          if (u < 0.22) col = '#662e3d';
+          if (u > 0.88 || normW > 0.85) col = '#ffaa00';
+          if (Math.abs(normW - 0.45) < 0.08 && u > 0.25) col = '#7a0618';
+
+          plot(hx + rx, hy + ry, 0.85 + u * 0.14, col);
+        }
+      }
+
+      if (openEase > 0.5) {
+        const tipX = hx - Math.sin(rot) * (hLen * 0.75);
+        const tipY = hy - Math.cos(rot) * (hLen * 0.75);
+        plot(tipX, tipY, 0.99, '#ffd000');
+        plot(tipX - 0.8, tipY - 0.4, 0.97, '#fff275');
+        plot(tipX + 0.8, tipY - 0.4, 0.97, '#fff275');
+      }
+    }
+
+    function drawGerbera(hx, hy, bloom, palette) {
+      if (bloom <= 0.15) return;
+      const openEase = 1 - Math.pow(1 - bloom, 3);
+      const petals = 18, rad = 6.6 * openEase;
+      for (let i = 0; i < petals; i++) {
+        const ang = (i / petals) * Math.PI * 2 + Math.sin(time + i) * 0.03;
+        for (let s = 2; s <= 10; s++) {
+          const u = s / 10;
+          const px = hx + Math.cos(ang) * rad * u, py = hy + Math.sin(ang) * rad * u * 0.84;
+          plot(px, py, 0.85 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
+          plot(px + 0.4, py, 0.82 + u * 0.15, u > 0.65 ? palette.tip : palette.main);
+        }
+      }
+
+      for (let dy = -1.6; dy <= 1.6; dy += 0.5) {
+        for (let dx = -1.8; dx <= 1.8; dx += 0.5) {
+          const d = Math.hypot(dx, dy);
+          if (d <= 1.8) plot(hx + dx * openEase, hy + dy * openEase, 0.99, d < 0.9 ? '#2e0a04' : '#ffcc00');
+        }
+      }
+    }
+
+    function drawWhiteCluster(hx, hy, bloom) {
+      if (bloom <= 0.15) return;
+      const dots = [[0, 0], [-2.5, -1.5], [2.5, -1.3], [-2.7, 1.3], [2.7, 1.5], [0, -2.7]];
+      dots.forEach(([dx, dy], i) => {
+        plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#cc7a00' : '#e67e00');
+      });
+    }
+
     const gColors = [
-      { main: '#e63900', tip: '#ff7043' }, // Oranye Terang
-      { main: '#d48800', tip: '#ffc107' }, // Kuning Emas
-      { main: '#c62828', tip: '#ef5350' }, // Merah Cerah
-      { main: '#6a1b9a', tip: '#ab47bc' }, // Ungu Violet
-      { main: '#00838f', tip: '#26c6da' }  // Biru Tosca Cerah
+      { main: '#e63900', tip: '#ff7043' },
+      { main: '#d48800', tip: '#ffc107' },
+      { main: '#c62828', tip: '#ef5350' },
+      { main: '#6a1b9a', tip: '#ab47bc' },
+      { main: '#00838f', tip: '#26c6da' }
     ];
 
     const stems = [
-            { dx: -24, h: 0.45, rot: -0.45, delay: 0.08, scale: 0.38, type: 'lily', tone: 'coral' },
-{ dx: -10, h: 0.59, rot: -0.18, delay: 0.07, scale: 0.44, type: 'lily', tone: 'hot' },
-{ dx: 11,  h: 0.57, rot: 0.22,  delay: 0.04, scale: 0.42, type: 'lily', tone: 'magenta' },
-{ dx: 25,  h: 0.44, rot: 0.48,  delay: 0.10, scale: 0.38, type: 'lily', tone: 'coral' },
-{ dx: -16, h: 0.36, rot: -0.32, delay: 0.11, scale: 0.40, type: 'lily', tone: 'magenta' },
-{ dx: 0,   h: 0.43, rot: 0.05,  delay: 0.06, scale: 0.45, type: 'lily', tone: 'hot' },
-{ dx: 17,  h: 0.35, rot: 0.36,  delay: 0.13, scale: 0.39, type: 'lily', tone: 'hot' },
+      { dx: -24, h: 0.45, rot: -0.45, delay: 0.08, scale: 0.38, type: 'lily', tone: 'coral' },
+      { dx: -10, h: 0.59, rot: -0.18, delay: 0.07, scale: 0.44, type: 'lily', tone: 'hot' },
+      { dx: 11,  h: 0.57, rot: 0.22,  delay: 0.04, scale: 0.42, type: 'lily', tone: 'magenta' },
+      { dx: 25,  h: 0.44, rot: 0.48,  delay: 0.10, scale: 0.38, type: 'lily', tone: 'coral' },
+      { dx: -16, h: 0.36, rot: -0.32, delay: 0.11, scale: 0.40, type: 'lily', tone: 'magenta' },
+      { dx: 0,   h: 0.43, rot: 0.05,  delay: 0.06, scale: 0.45, type: 'lily', tone: 'hot' },
+      { dx: 17,  h: 0.35, rot: 0.36,  delay: 0.13, scale: 0.39, type: 'lily', tone: 'hot' },
 
-// 3 Batang Bunga Thumbelina (Merah-Emas)
-{ dx: -15, h: 0.50, rot: -0.25, delay: 0.07, scale: 0.44, type: 'thumbelina' },
-{ dx: 5,   h: 0.51, rot: 0.12,  delay: 0.05, scale: 0.45, type: 'thumbelina' },
-{ dx: 21,  h: 0.46, rot: 0.34,  delay: 0.09, scale: 0.42, type: 'thumbelina' },
+      { dx: -15, h: 0.50, rot: -0.25, delay: 0.07, scale: 0.44, type: 'thumbelina' },
+      { dx: 5,   h: 0.51, rot: 0.12,  delay: 0.05, scale: 0.45, type: 'thumbelina' },
+      { dx: 21,  h: 0.46, rot: 0.34,  delay: 0.09, scale: 0.42, type: 'thumbelina' },
 
+      { dx: -30, h: 0.40, delay: 0.12, type: 'gerbera', pal: gColors[0] },
+      { dx: -19, h: 0.53, delay: 0.11, type: 'gerbera', pal: gColors[1] },
+      { dx: 0,   h: 0.54, delay: 0.10, type: 'gerbera', pal: gColors[2] },
+      { dx: 20,  h: 0.52, delay: 0.12, type: 'gerbera', pal: gColors[3] },
+      { dx: 30,  h: 0.39, delay: 0.13, type: 'gerbera', pal: gColors[4] },
+      { dx: -26, h: 0.50, delay: 0.15, type: 'white' },
+      { dx: -13, h: 0.48, delay: 0.16, type: 'white' },
+      { dx: 14,  h: 0.47, delay: 0.16, type: 'white' },
+      { dx: -22, h: 0.32, delay: 0.17, type: 'white' },
+      { dx: -8,  h: 0.33, delay: 0.18, type: 'white' },
+      { dx: 9,   h: 0.32, delay: 0.18, type: 'white' }
+    ];
 
-            { dx: -30, h: 0.40, delay: 0.12, type: 'gerbera', pal: gColors[0] },
-            { dx: -19, h: 0.53, delay: 0.11, type: 'gerbera', pal: gColors[1] },
-            { dx: 0,   h: 0.54, delay: 0.10, type: 'gerbera', pal: gColors[2] },
-            { dx: 20,  h: 0.52, delay: 0.12, type: 'gerbera', pal: gColors[3] },
-            { dx: 30,  h: 0.39, delay: 0.13, type: 'gerbera', pal: gColors[4] },
-            { dx: -26, h: 0.50, delay: 0.15, type: 'white' },
-            { dx: -13, h: 0.48, delay: 0.16, type: 'white' },
-            { dx: 14,  h: 0.47, delay: 0.16, type: 'white' },
-            { dx: -22, h: 0.32, delay: 0.17, type: 'white' },
-            { dx: -8,  h: 0.33, delay: 0.18, type: 'white' },
-            { dx: 9,   h: 0.32, delay: 0.18, type: 'white' }
-        ];
-if (document.getElementById('envelope-overlay').style.display === 'none' && grow < 1) grow += 0.
-        function render() {
-    time += 0.025;
-    if (grow < 1) grow += 0.008; 
-    const baseX = cols / 2, baseY = Math.floor(rows * 0.75);
+    function render() {
+      time += 0.025;
+      if (amplopTerbuka && grow < 1) grow += 0.008;
+      grid.fill(0);
+
+      const baseX = cols / 2, baseY = Math.floor(rows * 0.75);
       if (grow > 0.15) {
         const lp = Math.min(1, (grow - 0.15) / 0.55);
         [-1.2, -0.92, -0.65, -0.35, 0.35, 0.65, 0.92, 1.2].forEach((ang, i) => {
@@ -623,7 +674,7 @@ if (document.getElementById('envelope-overlay').style.display === 'none' && grow
         const localP = Math.max(0, (grow - st.delay) / (1 - st.delay));
         const stemP = Math.min(1, localP * 1.3), bloomP = Math.max(0, (localP - 0.42) / 0.58);
         const startX = baseX + (st.dx * 0.08);
-        const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily');
+        const tip = drawStem(startX, baseY, baseX + st.dx, baseY - rows * st.h, stemP, st.type === 'lily' ? 0.9 : 0.65, time + idx);
         if (stemP > 0.3 && idx % 2 === 0) {
           drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 8, 1.3, stemP, time + idx);
         }
@@ -634,28 +685,28 @@ if (document.getElementById('envelope-overlay').style.display === 'none' && grow
       });
 
       drawAsciiRibbon3D(baseX, baseY - rows * 0.04, 0.65, time, grow);
-      
-    drawPinkWhiteBackground();
-    ctx.font = 'bold 11px monospace';
-    ctx.textBaseline = 'top';
-    ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
-    ctx.shadowBlur = 2.5;
 
-    for (let y = 0; y < rows; y++) {
+      drawPinkWhiteBackground();
+      ctx.font = 'bold 11px monospace';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
+      ctx.shadowBlur = 2.5;
+
+      for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
-            const idx = y * cols + x, val = grid[idx];
-            if (val > 0.05) {
-                ctx.fillStyle = colorGrid[idx] || '#ad0a47';
-                ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
-            }
+          const idx = y * cols + x, val = grid[idx];
+          if (val > 0.05) {
+            ctx.fillStyle = colorGrid[idx] || '#ad0a47';
+            ctx.fillText(CHARS[Math.min(CHARS.length - 1, Math.floor(val * (CHARS.length - 1)))], x * CHAR_W, y * CHAR_H);
+          }
         }
-    }
-    ctx.shadowBlur = 0;
+      }
+      ctx.shadowBlur = 0;
 
-    drawHeartsOverlay();
-    requestAnimationFrame(render);
-}
-render();
-</script>
+      drawHeartsOverlay();
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
 </body>
 </html>
