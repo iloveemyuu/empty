@@ -246,7 +246,7 @@
     }
   };
 
-  const CHAR_W = 5, CHAR_H = 8, CHARS = " .:-=+*#%@";
+  const CHAR_W = 3,5 CHAR_H = 3,5 CHARS = " .:-=+*#%@";
   let cols, rows, grid, colorGrid;
   let time = 0, grow = 0, sparkles = [], hearts = [];
 
@@ -635,7 +635,7 @@ function drawGerbera(hx, hy, bloom, palette) {
     drawAsciiRibbon3D(baseX, baseY - rows * 0.05, 1.15, time, grow);
 
     drawPinkWhiteBackground();
-    ctx.font = 'bold 11px monospace';
+    ctx.font = 'bold 8px monospace';
     ctx.textBaseline = 'top';
     ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
     ctx.shadowBlur = 2.5;
