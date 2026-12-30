@@ -181,7 +181,7 @@
     </style>
 </head>
 <body>
-<div id="envelope-overlay">
+<div id="envelope-overlay" onclick="bukaAmplop()">
   <div class="env-wrapper">
     <div class="env-back"></div>
     <div class="env-letter"><span>For Kaila</span></div>
@@ -192,6 +192,24 @@
   </div>
   <div class="envelope-hint">Tap to open...</div>
 </div>
+    <script>
+  function bukaAmplop() {
+    var env = document.getElementById('envelope-overlay');
+    var musik = document.getElementById('bgMusic');
+    var btn = document.getElementById('btnMusic');
+    if (!env || env.classList.contains('opening')) return;
+    if (musik && musik.paused) {
+      musik.play().then(function() {
+        if (btn) btn.textContent = '⏸ Pause - Kamulah Mauku';
+      }).catch(function() {});
+    }
+    env.classList.add('opening');
+    setTimeout(function() {
+      env.style.display = 'none';
+    }, 900);
+  }
+</script>
+
 <canvas id="c"></canvas>
          <div class="bottom-ui">
         <div class="greeting-card">
@@ -243,17 +261,16 @@
     for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1 + Math.random() * 4;
-        hearts.push({
+                hearts.push({
             x,
             y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 1.5,
             size: 6 + Math.random() * 8,
             alpha: 1,
+            wobble: Math.random() * Math.PI * 2,
             color: palette[Math.floor(Math.random() * palette.length)]
         });
-    }
-
 
 const envelope = document.getElementById('envelope-overlay');
 if (envelope) {
