@@ -607,7 +607,7 @@ function drawGerbera(hx, hy, bloom, palette) {
 
         function render() {
     time += 0.025;
-    if (grow < 1) grow += 0.008;
+    if (grow < 1) grow += 0.008; 
     const baseX = cols / 2, baseY = Math.floor(rows * 0.75);
       if (grow > 0.15) {
         const lp = Math.min(1, (grow - 0.15) / 0.55);
