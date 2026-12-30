@@ -630,9 +630,11 @@ function drawGerbera(hx, hy, bloom, palette) {
         ];
 
         function render() {
-            time += 0.025;
-            if (grow < 1) grow += 0.005;
-            grid.fill(0);
+    time += 0.025;
+    const envEl = document.getElementById('envelope-overlay');
+    const isOpened = !envEl || envEl.classList.contains('opening') || envEl.style.display === 'none';
+    if (isOpened && grow < 1) grow += 0.005;
+    grid.fill(0);
 
             const baseX = cols / 2, baseY = rows - 22;
 
@@ -660,7 +662,7 @@ function drawGerbera(hx, hy, bloom, palette) {
             drawAsciiRibbon3D(baseX, baseY - rows * 0.05, 1.15, time, grow);
 
             drawPinkWhiteBackground();
-            ctx.font = `bold ${CHAR_H}px monospace`;
+            ctx.font = `bold ${CHAR_H + 2}px monospace`;
             ctx.textBaseline = 'top';
             ctx.shadowColor = 'rgba(70, 5, 30, 0.3)';
             ctx.shadowBlur = 2.5;
