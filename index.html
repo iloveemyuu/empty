@@ -577,19 +577,19 @@ function drawGerbera(hx, hy, bloom, palette) {
             { main: '#00838f', tip: '#26c6da' }  // Biru Tosca Cerah
         ];
 
-            const stems = [
-      { dx: -14, h: 0.28, rot: -0.45, delay: 0.08, scale: 0.38, type: 'lily', tone: 'coral' },
-      { dx: -6,  h: 0.36, rot: -0.18, delay: 0.07, scale: 0.44, type: 'lily', tone: 'hot' },
-      { dx: 7,   h: 0.35, rot: 0.22,  delay: 0.04, scale: 0.42, type: 'lily', tone: 'magenta' },
-      { dx: 15,  h: 0.27, rot: 0.48,  delay: 0.10, scale: 0.38, type: 'lily', tone: 'coral' },
-      { dx: -10, h: 0.22, rot: -0.32, delay: 0.11, scale: 0.40, type: 'lily', tone: 'magenta' },
-      { dx: 0,   h: 0.26, rot: 0.05,  delay: 0.06, scale: 0.45, type: 'lily', tone: 'hot' },
-      { dx: 10,  h: 0.22, rot: 0.36,  delay: 0.13, scale: 0.39, type: 'lily', tone: 'hot' },
+                const stems = [
+      { dx: -14, h: 0.28, rot: -0.45, delay: 0.08, scale: 0.65, type: 'lily', tone: 'coral' },
+      { dx: -6,  h: 0.36, rot: -0.18, delay: 0.07, scale: 0.72, type: 'lily', tone: 'hot' },
+      { dx: 7,   h: 0.35, rot: 0.22,  delay: 0.04, scale: 0.70, type: 'lily', tone: 'magenta' },
+      { dx: 15,  h: 0.27, rot: 0.48,  delay: 0.10, scale: 0.65, type: 'lily', tone: 'coral' },
+      { dx: -10, h: 0.22, rot: -0.32, delay: 0.11, scale: 0.68, type: 'lily', tone: 'magenta' },
+      { dx: 0,   h: 0.26, rot: 0.05,  delay: 0.06, scale: 0.72, type: 'lily', tone: 'hot' },
+      { dx: 10,  h: 0.22, rot: 0.36,  delay: 0.13, scale: 0.66, type: 'lily', tone: 'hot' },
 
       // 3 Batang Bunga Thumbelina (Merah-Emas)
-      { dx: -9,  h: 0.31, rot: -0.25, delay: 0.07, scale: 0.44, type: 'thumbelina' },
-      { dx: 3,   h: 0.32, rot: 0.12,  delay: 0.05, scale: 0.45, type: 'thumbelina' },
-      { dx: 13,  h: 0.28, rot: 0.34,  delay: 0.09, scale: 0.42, type: 'thumbelina' },
+      { dx: -9,  h: 0.31, rot: -0.25, delay: 0.07, scale: 0.70, type: 'thumbelina' },
+      { dx: 3,   h: 0.32, rot: 0.12,  delay: 0.05, scale: 0.72, type: 'thumbelina' },
+      { dx: 13,  h: 0.28, rot: 0.34,  delay: 0.09, scale: 0.68, type: 'thumbelina' },
 
       { dx: -18, h: 0.25, delay: 0.12, type: 'gerbera', pal: gColors[0] },
       { dx: -11, h: 0.33, delay: 0.11, type: 'gerbera', pal: gColors[1] },
@@ -626,13 +626,13 @@ function drawGerbera(hx, hy, bloom, palette) {
         if (stemP > 0.3 && idx % 2 === 0) {
           drawLeaf(baseX + st.dx * 0.42, baseY - rows * st.h * 0.42, st.dx < 0 ? -0.82 : 0.82, 8, 1.3, stemP, time + idx);
         }
-                if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, st.scale, bloomP, st.tone);
+        if (st.type === 'lily') drawBloomingLily(tip.x, tip.y, st.rot + Math.sin(time * 1.3 + idx) * 0.04, st.scale, bloomP, st.tone);
         else if (st.type === 'thumbelina') drawThumbelinaFlower(tip.x, tip.y, st.rot + Math.sin(time * 1.2 + idx) * 0.04, st.scale, bloomP);
-        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP * 0.40, st.pal);
-        else drawWhiteCluster(tip.x, tip.y, bloomP * 0.40);
+        else if (st.type === 'gerbera') drawGerbera(tip.x, tip.y, bloomP * 0.68, st.pal);
+        else drawWhiteCluster(tip.x, tip.y, bloomP * 0.68);
       });
 
-      drawAsciiRibbon3D(baseX, baseY - rows * 0.04, 0.55, time, grow);
+      drawAsciiRibbon3D(baseX, baseY - rows * 0.04, 0.65, time, grow);
         
     drawPinkWhiteBackground();
     ctx.font = 'bold 11px monospace';
