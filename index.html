@@ -231,6 +231,9 @@
     </div>
 
     <script>
+        window.onerror = function(msg, url, line) {
+  alert('Error baris ' + line + ': ' + msg);
+};
         const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
         const bgMusic = document.getElementById('bgMusic');
         const btnMusic = document.getElementById('btnMusic');
@@ -587,7 +590,7 @@ function drawGerbera(hx, hy, bloom, palette) {
 
         function drawWhiteCluster(hx, hy, bloom) {
             if (bloom <= 0.15) return;
-            const dots = [[0,0], [-2.5,-1.5], [2.5,-1.5], [-2.7,1.5], [2.7,1.5], [0,-2.7], [0,2.5]];
+            const dots = [, [-2.5,-1.5], [2.5,-1.3], [-2.7,1.3],, [0,-2.7],];
             dots.forEach(([dx, dy], i) => {
                 plot(hx + dx * bloom, hy + dy * bloom, 0.98, i === 0 ? '#cc7a00' : '#e67e00');
             });
